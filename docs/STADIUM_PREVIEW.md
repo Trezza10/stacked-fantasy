@@ -1,5 +1,7 @@
 # Stadium skeleton preview
 
+Owner refinement: product page names are available to screen readers without visible title blocks. Tabs and content provide visual orientation; meaningful section headings and league/round context remain. The Cards and Roster promotional subtitles are removed as well.
+
 Open the running private development preview at <https://desktop-j3ig6cf.tail6b4280.ts.net/league> while connected to Tailscale. For local startup, run `./scripts/dev-start.ps1` as documented in DEVELOPMENT.md. This is the existing Angular web/PWA workflow; Expo is not used.
 
 - League: sample matchup, illustrated card trio, lineup, standings and links to secondary pages.

@@ -11,7 +11,6 @@ import { TargetSheet } from './target-sheet';
   imports: [MatButtonModule, PlayerArt, StadiumIcon],
   template: `<div class="preview-page">
     <h1>Your roster</h1>
-    <p class="page-subtitle">Every playmaker. Every possibility.</p>
     <div class="segments" aria-label="Roster selection">
       @for (tab of ['Starters', 'Bench']; track tab) {
         <button

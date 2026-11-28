@@ -19,6 +19,11 @@ test('all shell routes are accessible in both Stadium themes', async ({ page }, 
     ]) {
       await page.goto('/' + route);
       await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+      if (route !== 'developer') {
+        // Page names stay accessible without a visible title block above the content.
+        await expect(page.locator('.preview-page h1')).toHaveCSS('clip-path', 'inset(50%)');
+        await expect(page.locator('.preview-page h1')).toHaveCSS('height', '1px');
+      }
       await page.evaluate(() => document.fonts.ready);
       const results = await new AxeBuilder({ page })
         .withTags(['wcag2a', 'wcag2aa', 'wcag21aa'])

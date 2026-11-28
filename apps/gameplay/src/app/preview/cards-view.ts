@@ -9,7 +9,6 @@ import { TargetSheet } from './target-sheet';
   imports: [MatButtonModule, PreviewCardFace, StadiumIcon],
   template: `<div class="preview-page cards-page">
     <h1>Your cards</h1>
-    <p class="page-subtitle">A little strategy. A big moment.</p>
     <div class="segments" aria-label="Card availability">
       @for (tab of ['Available', 'Active', 'History']; track tab) {
         <button
