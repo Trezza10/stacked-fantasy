@@ -12,8 +12,9 @@ export class App {
   readonly dark = signal(document.documentElement.dataset['theme'] === 'dark');
   readonly tabs = [
     { path: '/league', label: 'League', icon: 'league' },
-    { path: '/roster', label: 'Roster', icon: 'roster' },
+    { path: '/roster', label: 'Team', icon: 'roster' },
     { path: '/matchup', label: 'Matchup', icon: 'matchup' },
+    { path: '/players', label: 'Players', icon: 'players' },
     { path: '/cards', label: 'Cards', icon: 'cards' },
   ];
   toggleTheme() {

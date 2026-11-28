@@ -1,4 +1,5 @@
-import { Routes } from '@angular/router';
+import { inject } from '@angular/core';
+import { Router, Routes } from '@angular/router';
 export const routes: Routes = [
   { path: '', pathMatch: 'full', redirectTo: 'league' },
   { path: 'developer', loadComponent: () => import('./developer').then((m) => m.Developer) },
@@ -17,11 +18,20 @@ export const routes: Routes = [
   { path: 'cards', loadComponent: () => import('./preview/cards-view').then((m) => m.CardsView) },
   {
     path: 'players',
+    loadComponent: () => import('./players/players-hub').then((m) => m.PlayersHub),
+  },
+  {
+    path: 'developer/players',
     loadComponent: () => import('./players/directory-view').then((m) => m.DirectoryView),
+  },
+  {
+    path: 'waivers',
+    redirectTo: () =>
+      inject(Router).createUrlTree(['/players'], { queryParams: { tab: 'Waivers' } }),
+    pathMatch: 'full',
   },
   ...[
     { path: 'standings', title: 'Standings' },
-    { path: 'waivers', title: 'Waiver Wire' },
     { path: 'trades', title: 'Trade Center' },
     { path: 'activity', title: 'League Activity' },
     { path: 'profile', title: 'Profile' },

@@ -1,16 +1,18 @@
 import { Component, inject, signal } from '@angular/core';
-import { MatButtonModule } from '@angular/material/button';
+import { RouterLink } from '@angular/router';
 import { MatDialog } from '@angular/material/dialog';
-import { MatBottomSheet } from '@angular/material/bottom-sheet';
 import { PlayerArt } from './art';
 import { StadiumIcon } from './icon';
-import { STARTERS, BENCH, CARDS, PreviewPlayer } from './preview-data';
+import { STARTERS, BENCH, PreviewPlayer } from './preview-data';
 import { PlayerSheet } from './player-sheet';
-import { TargetSheet } from './target-sheet';
 @Component({
-  imports: [MatButtonModule, PlayerArt, StadiumIcon],
-  template: `<div class="preview-page">
+  imports: [RouterLink, PlayerArt, StadiumIcon],
+  template: `<div class="preview-page team-page">
     <h1>Your roster</h1>
+    <div class="team-summary">
+      <span><strong>Gridiron Kings</strong><small>5–2 · Lineup preview</small></span
+      ><span class="summary-score"><strong>134.7</strong><small>Projected</small></span>
+    </div>
     <div class="segments" aria-label="Roster selection">
       @for (tab of ['Starters', 'Bench']; track tab) {
         <button
@@ -19,147 +21,191 @@ import { TargetSheet } from './target-sheet';
           (click)="section.set(tab)"
         >
           {{ tab }}
+          <span aria-hidden="true">{{ tab === 'Starters' ? starters.length : bench.length }}</span>
         </button>
       }
     </div>
-    <section class="surface lineup-summary">
-      <div>
-        <span class="muted-label">PROJECTED LINEUP</span
-        ><strong class="display-score">134.7 <small>PTS</small></strong>
-      </div>
-      <div>
-        <app-icon name="cards" /><strong>3 Active Cards</strong><small>Sample attachments</small>
-      </div>
-    </section>
-    <div class="roster-list">
+    <div class="column-labels">
+      <span>Player</span><a routerLink="/cards">5 cards <app-icon name="cards" /></a
+      ><span>Proj.</span>
+    </div>
+    <section class="roster-list" aria-label="Team players">
       @for (player of section() === 'Starters' ? starters : bench; track player.id) {
-        <article class="roster-row" [class.highlighted]="player.id === 'barkley'">
-          <span class="position-tag">{{ player.slot }}</span><app-player-art [crop]="player.crop" />
-          <div class="roster-player">
-            <h2>{{ player.name }}</h2>
-            <p>{{ player.team }} · {{ player.position }}</p>
-            @if (player.active.length) {
-              <span class="effect-tag"
-                ><app-icon name="cards" />{{ player.active.length }} Active
-                {{ player.active.length === 1 ? 'Card' : 'Cards' }}</span
-              >
-            }
-            <button class="small-action" (click)="openPlayer(player)">
-              {{ player.active.length ? 'View Stack' : 'View Player' }} <app-icon name="chevron" />
+        <article class="roster-row">
+          <span class="position-tag">{{ player.slot }}</span>
+          <button
+            class="player-link"
+            (click)="openPlayer(player)"
+            [attr.aria-label]="'View ' + player.name"
+          >
+            <app-player-art [crop]="player.crop" /><span
+              ><strong>{{ player.name }}</strong
+              ><small>{{ player.team }} · {{ player.position }}</small></span
+            >
+          </button>
+          @if (player.active.length) {
+            <button
+              class="stack-link"
+              (click)="openPlayer(player, true)"
+              [attr.aria-label]="'View ' + player.name + ' card stack'"
+            >
+              <app-icon name="cards" /><span>{{ player.active.length }}</span>
             </button>
-          </div>
-          <div class="player-proj">
-            <span>Proj.</span><strong>{{ player.projection }}</strong>
-          </div>
+          }
+          <strong class="row-score">{{ player.projection }}</strong>
         </article>
       }
+    </section>
+    <div class="team-actions">
+      <a routerLink="/players">Find players <app-icon name="players" /></a
+      ><a routerLink="/cards">Manage cards <app-icon name="cards" /></a>
     </div>
-    <button mat-stroked-button class="wide-action" (click)="previewCard()">
-      Preview applying a card
-    </button>
-    <p class="sample-note">Design preview · Lineup changes and cards are not submitted.</p>
   </div>`,
   styles: `
-    .lineup-summary {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
+    .team-summary {
+      display: flex;
+      justify-content: space-between;
       align-items: center;
-      gap: 18px;
+      gap: 12px;
+      min-height: 48px;
     }
-    .lineup-summary > div + div {
-      border-left: 1px solid var(--border);
-      padding-left: 18px;
-      display: grid;
-      grid-template-columns: 28px 1fr;
-      align-items: center;
-      column-gap: 5px;
-    }
-    .lineup-summary small {
-      font-size: 11px;
-      grid-column: 2;
-      color: var(--muted);
-    }
-    .display-score {
+    .team-summary strong {
       display: block;
+      font-size: 16px;
+    }
+    .team-summary small {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+    }
+    .summary-score {
+      text-align: right;
+    }
+    .summary-score strong {
       font:
-        italic 700 38px/1.2 'Barlow Condensed',
+        italic 700 28px/1 'Barlow Condensed',
         sans-serif;
     }
-    .display-score small {
-      font-size: 18px;
-      color: var(--text);
+    .column-labels {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 30px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+    .column-labels > span:first-child {
+      flex: 1;
+    }
+    .column-labels a {
+      display: flex;
+      gap: 4px;
+      align-items: center;
+      color: var(--positive);
+      text-decoration: none;
+    }
+    .column-labels app-icon {
+      width: 14px;
+      height: 14px;
     }
     .roster-list {
-      display: grid;
-      gap: 9px;
-      margin: 18px 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
     }
     .roster-row {
       display: flex;
-      gap: 9px;
       align-items: center;
-      padding: 12px 10px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      box-shadow: 0 3px 8px #00000008;
+      gap: 6px;
+      min-height: 66px;
+      padding: 6px 8px;
+      border-bottom: 1px solid var(--border);
     }
-    .highlighted {
-      background: linear-gradient(110deg, var(--accent-soft), var(--surface));
-      border-color: var(--positive);
+    .roster-row:last-child {
+      border-bottom: 0;
     }
-    .roster-row > .position-tag {
-      font-size: 13px;
-      min-width: 30px;
-      padding: 5px;
+    .position-tag {
+      min-width: 28px;
+      padding: 3px;
+      font-size: 12px;
     }
-    .roster-row app-player-art {
-      width: 58px;
+    .player-link {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 50px;
+      text-align: left;
+      border: 0;
+      padding: 0;
+      background: transparent;
+      color: var(--text);
+      cursor: pointer;
+    }
+    .player-link app-player-art {
+      width: 36px;
       flex-shrink: 0;
     }
-    .roster-player {
+    .player-link > span {
       min-width: 0;
-      flex: 1;
     }
-    .roster-player h2 {
-      font-size: 19px;
-      line-height: 1.05;
-      margin: 0 0 3px;
-    }
-    .roster-player p {
-      font-size: 11px;
-      margin: 0 0 5px;
-    }
-    .player-proj {
-      text-align: right;
-      align-self: flex-start;
-    }
-    .player-proj span {
-      font-size: 10px;
-      color: var(--muted);
-    }
-    .player-proj strong {
+    .player-link strong {
       display: block;
       font:
-        italic 700 25px 'Barlow Condensed',
+        600 14px/1.2 Inter,
         sans-serif;
     }
-    .small-action {
-      margin-top: 5px;
-      min-height: 30px;
-      font-size: 11px;
+    .player-link small {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+      margin-top: 3px;
     }
-    .small-action app-icon {
-      width: 13px;
-      height: 13px;
+    .stack-link {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 2px;
+      min-width: 44px;
+      min-height: 44px;
+      border: 0;
+      border-radius: 8px;
+      background: transparent;
+      color: var(--positive);
+      cursor: pointer;
     }
-    .effect-tag {
-      font-size: 10px;
-      padding: 3px 6px;
+    .stack-link app-icon {
+      width: 16px;
+      height: 16px;
     }
-    .effect-tag app-icon {
-      width: 12px;
-      height: 12px;
+    .stack-link span {
+      font-size: 12px;
+    }
+    .row-score {
+      min-width: 35px;
+      text-align: right;
+      font-size: 16px;
+    }
+    .team-actions {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .team-actions a {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 44px;
+      color: var(--positive);
+      text-decoration: none;
+      font-size: 13px;
+    }
+    .team-actions app-icon {
+      width: 18px;
+      height: 18px;
     }
   `,
 })
@@ -168,20 +214,12 @@ export class RosterView {
   readonly starters = STARTERS;
   readonly bench = BENCH;
   private readonly dialog = inject(MatDialog);
-  private readonly sheet = inject(MatBottomSheet);
-  openPlayer(player: PreviewPlayer) {
+  openPlayer(player: PreviewPlayer, cards = false) {
     this.dialog.open(PlayerSheet, {
-      data: player,
-      maxWidth: 'calc(100vw - 28px)',
-      width: '420px',
+      data: { ...player, detailTab: cards ? 'Cards' : 'Overview' },
+      width: '440px',
+      maxWidth: 'calc(100vw - 24px)',
       panelClass: 'stadium-dialog',
-    });
-  }
-  previewCard() {
-    this.sheet.open(TargetSheet, {
-      data: CARDS[0],
-      panelClass: 'stadium-sheet',
-      ariaLabel: 'Choose a sample player',
     });
   }
 }

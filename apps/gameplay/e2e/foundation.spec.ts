@@ -17,6 +17,7 @@ test('all shell routes are accessible in both Stadium themes', async ({ page }, 
       'activity',
       'profile',
       'players',
+      'developer/players',
     ]) {
       await page.goto('/' + route);
       await expect(page.getByRole('heading', { level: 1 })).toBeVisible();

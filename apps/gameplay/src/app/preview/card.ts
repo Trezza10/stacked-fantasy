@@ -6,6 +6,7 @@ import { StadiumIcon } from './icon';
   imports: [StadiumIcon],
   template: `<div
     class="physical-card"
+    [class.compact]="compact()"
     [class.clay]="card().art === 'sabotage'"
     [class.olive]="card().art === 'upgrade'"
   >
@@ -70,6 +71,14 @@ import { StadiumIcon } from './icon';
       height: 100%;
       display: block;
     }
+    .compact .card-band {
+      padding: 4px;
+      gap: 3px;
+    }
+    .compact .card-band app-icon {
+      width: 12px;
+      height: 12px;
+    }
     .card-title {
       font:
         italic 700 clamp(15px, 17cqw, 43px)/0.95 'Barlow Condensed',
@@ -91,6 +100,7 @@ import { StadiumIcon } from './icon';
   `,
 })
 export class PreviewCardFace {
+  readonly compact = input(false);
   readonly card = input.required<PreviewCard>();
   crop() {
     return this.card().art === 'hot'

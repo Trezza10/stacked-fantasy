@@ -1,5 +1,7 @@
 # Stadium skeleton preview
 
+The current owner-approved compact trial supersedes the layout/navigation details below; see [Compact UI preview](COMPACT_UI_PREVIEW.md). Its five tabs are League / Team / Matchup / Players / Cards, Matchup pairs opposing slots, and Players replaces the separate waiver layout. This page retains the original skeleton scope/history.
+
 Owner refinement: product page names are available to screen readers without visible title blocks. Tabs and content provide visual orientation; meaningful section headings and league/round context remain. The Cards and Roster promotional subtitles are removed as well.
 
 Open the running private development preview at <https://desktop-j3ig6cf.tail6b4280.ts.net/league> while connected to Tailscale. For local startup, run `./scripts/dev-start.ps1` as documented in DEVELOPMENT.md. This is the existing Angular web/PWA workflow; Expo is not used.
