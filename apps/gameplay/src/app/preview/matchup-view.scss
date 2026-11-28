@@ -1,0 +1,177 @@
+.match-summary {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 24px minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+  padding: 8px 0 18px;
+  border-bottom: 1px solid var(--border);
+}
+.score-team {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+.team-mark {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--positive);
+  color: var(--mat-sys-on-primary);
+  font-size: 11px;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+.team-mark.rival {
+  background: var(--accent-soft);
+  color: var(--text);
+}
+.score-team > strong {
+  font-size: 13px;
+  font-weight: 600;
+}
+.score-team small {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+}
+.score-team b {
+  display: block;
+  font:
+    700 34px/1.2 Inter,
+    sans-serif;
+  letter-spacing: -0.04em;
+  margin: 8px 0 2px;
+}
+.versus {
+  font-size: 11px;
+  color: var(--muted);
+  text-align: center;
+}
+.lineup-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.lineup-heading a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--positive);
+  font-size: 12px;
+  font-weight: 400;
+  text-decoration: none;
+}
+.match-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 28px minmax(0, 1fr);
+  gap: 6px;
+  padding: 0 0 8px;
+  font-size: 11px;
+  color: var(--muted);
+}
+.match-columns > span:first-child {
+  justify-self: end;
+}
+.match-columns > span:last-child {
+  grid-column: 3;
+  justify-self: start;
+}
+.paired-lineups {
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+}
+.match-pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 28px minmax(0, 1fr);
+  align-items: center;
+  gap: 6px;
+  border-bottom: 1px solid var(--border);
+}
+.slot {
+  color: var(--muted);
+  text-align: center;
+  font-size: 10px;
+  font-weight: 600;
+}
+.match-player {
+  border: 0;
+  background: none;
+  color: var(--text);
+  min-width: 0;
+  min-height: 64px;
+  padding: 8px 0;
+  display: grid;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+.mine {
+  grid-template-columns: minmax(0, 1fr) 40px;
+  text-align: left;
+}
+.theirs {
+  grid-template-columns: 40px minmax(0, 1fr);
+  text-align: right;
+}
+.match-name {
+  min-width: 0;
+}
+.match-name strong {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+.match-player small {
+  display: block;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.5;
+  margin-top: 3px;
+}
+.card-count {
+  color: var(--positive);
+}
+.match-points strong {
+  display: block;
+  font-size: 17px;
+  font-weight: 600;
+}
+.mine .match-points {
+  text-align: right;
+}
+.theirs .match-points {
+  text-align: left;
+}
+.bench {
+  margin-top: 8px;
+}
+summary {
+  cursor: pointer;
+  color: var(--muted);
+  min-height: 44px;
+  padding: 12px 0;
+  font-size: 13px;
+}
+.bench button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  border: 0;
+  background: none;
+  color: var(--text);
+  min-height: 48px;
+  font:
+    14px Inter,
+    sans-serif;
+  cursor: pointer;
+}

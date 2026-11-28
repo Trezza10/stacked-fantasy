@@ -1,5 +1,6 @@
 import { Component, input } from '@angular/core';
 const PATHS: Record<string, string> = {
+  players: 'M11 18a7 7 0 1 1 0-14 7 7 0 0 1 0 14Zm5-2 6 6M8 11h6M11 8v6',
   league:
     'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M16 3a4 4 0 0 1 0 8M22 21v-2a4 4 0 0 0-3-3.87M13 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z',
   roster: 'm8 3-5 3-2 5 4 2 1-3v11h12V10l1 3 4-2-2-5-5-3c0 4-8 4-8 0Z',

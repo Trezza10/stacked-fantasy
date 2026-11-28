@@ -30,13 +30,13 @@ test('card shelf filters and target sheet remain local previews', async ({ page 
 test('roster bench and player stack can be inspected', async ({ page }) => {
   await page.goto('/roster');
   await page.getByRole('button', { name: 'Bench', exact: true }).click();
-  await expect(page.getByRole('heading', { name: 'Jordan Love', exact: true })).toBeVisible();
-  await expect(page.getByRole('heading', { name: 'Jalen Hurts', exact: true })).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'View Jordan Love', exact: true })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'View Jalen Hurts', exact: true })).toHaveCount(0);
   await page.getByRole('button', { name: 'Starters', exact: true }).click();
   await page
     .locator('.roster-row')
     .filter({ hasText: 'Saquon Barkley' })
-    .getByRole('button', { name: 'View Stack' })
+    .getByRole('button', { name: 'View Saquon Barkley card stack' })
     .click();
   const dialog = page.getByRole('dialog', { name: 'Saquon Barkley' });
   await expect(dialog.getByRole('heading', { name: 'Player stack' })).toBeVisible();
@@ -45,7 +45,7 @@ test('roster bench and player stack can be inspected', async ({ page }) => {
     .withTags(['wcag2a', 'wcag2aa', 'wcag21aa'])
     .analyze();
   expect(accessibility.violations).toEqual([]);
-  await dialog.getByRole('button', { name: 'Back to roster' }).click();
+  await dialog.getByRole('button', { name: 'Close player' }).click();
   await expect(dialog).toHaveCount(0);
 });
 
@@ -54,8 +54,8 @@ test('secondary league views are linked and preview preferences work', async ({ 
   await page.getByRole('link', { name: /Full standings/ }).click();
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Standings');
   await page.goto('/waivers');
-  await page.getByLabel('Search available players').fill('Hurts');
-  await expect(page.locator('.available-player')).toHaveCount(1);
+  await page.getByLabel('Search players or teams').fill('Charbonnet');
+  await expect(page.locator('.pool-player')).toHaveCount(1);
   await page.goto('/profile');
   await page.getByRole('button', { name: 'Stadium Night', exact: true }).click();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');

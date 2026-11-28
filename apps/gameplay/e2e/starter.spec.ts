@@ -38,7 +38,7 @@ test('portrait navigation, both themes, and persisted preference', async ({ page
   await page.screenshot({ path: testInfo.outputPath('stadium-night.png'), fullPage: true });
   const nav = page.getByRole('navigation', { name: 'Main navigation' });
   for (const [tab, heading] of [
-    ['Roster', 'Your roster'],
+    ['Team', 'Your roster'],
     ['Matchup', 'Game day'],
     ['Cards', 'Your cards'],
   ]) {

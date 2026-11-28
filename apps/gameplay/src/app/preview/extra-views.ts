@@ -42,20 +42,23 @@ export class PreviewNotice {
             </button>
           }
         </div>
-        <div class="podium">
-          @for (index of [1, 0, 2]; track index) {
-            <div class="podium-card" [class.winner]="index === 0">
-              <span class="place">{{ index + 1 }}</span><span class="podium-mark"
-                ><app-icon [name]="index === 0 ? 'crown' : index === 1 ? 'shield' : 'bolt'"
-              /></span>
-              <h2>{{ teams[index].name }}</h2>
-              <p>{{ teams[index].record }}</p>
-              <strong>{{ teams[index].points }}</strong><span class="section-pill"
-                >W{{ 4 - index }}</span
-              >
-            </div>
-          }
-        </div>
+        <details class="leaders">
+          <summary>Top three teams</summary>
+          <div class="podium">
+            @for (index of [1, 0, 2]; track index) {
+              <div class="podium-card" [class.winner]="index === 0">
+                <span class="place">{{ index + 1 }}</span><span class="podium-mark"
+                  ><app-icon [name]="index === 0 ? 'crown' : index === 1 ? 'shield' : 'bolt'"
+                /></span>
+                <h2>{{ teams[index].name }}</h2>
+                <p>{{ teams[index].record }}</p>
+                <strong>{{ teams[index].points }}</strong><span class="section-pill"
+                  >W{{ 4 - index }}</span
+                >
+              </div>
+            }
+          </div>
+        </details>
         <section class="surface standings-table">
           <div class="standing-row table-heading">
             <span>#</span><strong>TEAM</strong><span>REC</span><span>PF</span>
@@ -74,60 +77,6 @@ export class PreviewNotice {
         <p class="sample-note">
           {{ selected() === 'Overall' ? 'Overall ranking' : selected() }} · Sample standings
         </p>
-      }
-      @case ('waivers') {
-        <section class="surface waiver-summary">
-          <div><span>Waiver Priority</span><strong>#3</strong></div>
-          <div><span>FAAB remaining</span><strong>$72</strong></div>
-        </section>
-        <label class="search-label" for="player-search">Search available players</label
-        ><input
-          id="player-search"
-          #search
-          class="preview-input"
-          placeholder="Search players or teams"
-          (input)="query.set(search.value)"
-        />
-        <div class="category-filters" aria-label="Position filter">
-          @for (position of ['All', 'QB', 'RB', 'WR', 'TE']; track position) {
-            <button
-              [class.selected]="selected() === position"
-              [attr.aria-pressed]="selected() === position"
-              (click)="selected.set(position)"
-            >
-              {{ position }}
-            </button>
-          }
-        </div>
-        <h2>Trending Adds</h2>
-        <div class="trending-players">
-          @for (player of players.slice(0, 3); track player.id) {
-            <div>
-              <app-player-art [crop]="player.crop" /><strong>{{ player.name }}</strong
-              ><small>{{ player.position }} · {{ player.team }}</small>
-            </div>
-          }
-        </div>
-        <h2>Available Players</h2>
-        @for (player of filteredPlayers(); track player.id) {
-          <div class="surface available-player">
-            <span class="position-tag">{{ player.slot }}</span><app-player-art
-              [crop]="player.crop"
-            /><span class="player-name"
-              ><strong>{{ player.name }}</strong
-              ><small>{{ player.team }} · {{ player.position }}</small></span
-            ><strong>{{ player.projection }}</strong
-            ><button
-              class="small-action"
-              (click)="notice('Claim preview')"
-              [attr.aria-label]="'Preview claim for ' + player.name"
-            >
-              +
-            </button>
-          </div>
-        } @empty {
-          <section class="surface"><p>No sample players match your search.</p></section>
-        }
       }
       @case ('trades') {
         <div class="segments" aria-label="Trade view">
@@ -308,6 +257,16 @@ export class PreviewNotice {
       gap: 6px;
       margin: 24px -6px;
     }
+    .leaders {
+      margin: 8px 0;
+    }
+    .leaders summary {
+      min-height: 44px;
+      padding: 10px 0;
+      color: var(--positive);
+      cursor: pointer;
+      font-size: 13px;
+    }
     .podium-card {
       width: 33.3%;
       border: 4px solid #f7efdc;
@@ -380,80 +339,6 @@ export class PreviewNotice {
       margin: 14px 0;
       border-top: 1px solid var(--border);
       padding-top: 12px;
-    }
-    .waiver-summary {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 16px;
-    }
-    .waiver-summary > div + div {
-      border-left: 1px solid var(--border);
-      padding-left: 20px;
-    }
-    .waiver-summary span {
-      font-size: 12px;
-      color: var(--muted);
-    }
-    .waiver-summary strong {
-      display: block;
-      font:
-        italic 700 38px 'Barlow Condensed',
-        sans-serif;
-    }
-    .trending-players {
-      display: flex;
-      gap: 9px;
-      margin: 16px 0 25px;
-    }
-    .trending-players > div {
-      width: 33.3%;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      overflow: hidden;
-      padding-bottom: 9px;
-    }
-    .trending-players strong {
-      display: block;
-      padding: 8px 8px 0;
-      font:
-        italic 700 18px/1 'Barlow Condensed',
-        sans-serif;
-    }
-    .trending-players small {
-      font-size: 10px;
-      padding: 0 8px;
-    }
-    .available-player {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      padding: 12px 9px !important;
-      margin-bottom: 8px !important;
-    }
-    .available-player app-player-art {
-      width: 40px;
-      flex-shrink: 0;
-    }
-    .available-player .position-tag {
-      min-width: 26px;
-      padding: 4px;
-      font-size: 11px;
-    }
-    .available-player > strong {
-      font-size: 16px;
-    }
-    .available-player .small-action {
-      width: 30px;
-      min-height: 34px;
-      padding: 0;
-      font-size: 22px;
-    }
-    .available-player .player-name strong {
-      font-size: 13px;
-    }
-    .available-player .player-name small {
-      font-size: 10px;
     }
     .trade-direction {
       text-align: center;
@@ -642,24 +527,10 @@ export class ExtraViews {
   readonly teams = STANDINGS;
   readonly players = STARTERS;
   readonly selected = signal(
-    this.kind === 'waivers'
-      ? 'All'
-      : this.kind === 'trades'
-        ? 'New Trade'
-        : this.kind === 'standings'
-          ? 'Overall'
-          : 'All',
+    this.kind === 'trades' ? 'New Trade' : this.kind === 'standings' ? 'Overall' : 'All',
   );
-  readonly query = signal('');
   readonly enabled = signal(['Injury Alerts', 'Card Play Confirmations']);
   readonly preferences = ['Injury Alerts', 'Live Score Vibration', 'Card Play Confirmations'];
-  readonly filteredPlayers = computed(() =>
-    STARTERS.filter(
-      (p) =>
-        (this.selected() === 'All' || p.position === this.selected()) &&
-        `${p.name} ${p.team}`.toLowerCase().includes(this.query().toLowerCase()),
-    ),
-  );
   readonly events = [
     {
       type: 'Cards',

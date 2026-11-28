@@ -1,235 +1,104 @@
-import { Component, signal, inject, computed } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
-import { PlayerArt } from './art';
-import { StadiumIcon } from './icon';
-import { STARTERS, RIVALS, PreviewPlayer } from './preview-data';
+import { RouterLink } from '@angular/router';
+import { STARTERS, RIVALS, BENCH, PreviewPlayer } from './preview-data';
 import { PlayerSheet } from './player-sheet';
 @Component({
-  imports: [PlayerArt, StadiumIcon],
-  template: `<div class="preview-page">
+  imports: [RouterLink],
+  template: `<div class="preview-page matchup-page">
     <h1>Game day</h1>
-    <p class="page-subtitle">Week 08 matchup</p>
-    <div class="match-status">
-      <span class="live-dot"></span> LIVE LAYOUT <span>2:14 Q4 · Sample game</span>
+    <section class="match-summary" aria-label="Sample matchup score">
+      <div class="score-team">
+        <span class="team-mark" aria-hidden="true">GK</span><strong>Gridiron Kings</strong
+        ><small>5–2</small><b>128.4</b><small>134.7 proj.</small>
+      </div>
+      <span class="versus">vs</span>
+      <div class="score-team">
+        <span class="team-mark rival" aria-hidden="true">MR</span><strong>Maplewood Rams</strong
+        ><small>4–3</small><b>119.6</b><small>140.9 proj.</small>
+      </div>
+    </section>
+    <div class="lineup-heading">
+      <span>Starting lineup</span><a routerLink="/cards">5 active cards</a>
     </div>
-    <section class="versus-card">
-      <div class="versus-team">
-        <app-icon name="crown" />
-        <h2>Gridiron Kings</h2>
-        <strong>128.4</strong>
-        <p>Proj. 134.7</p>
-        <div class="score-track"><span style="width:87%"></span></div>
-      </div>
-      <span class="versus-label">vs.</span>
-      <div class="versus-team">
-        <app-icon name="shield" />
-        <h2>Maplewood Rams</h2>
-        <strong>119.6</strong>
-        <p>Proj. 140.9</p>
-        <div class="score-track"><span style="width:82%"></span></div>
-      </div>
-    </section>
-    <section class="surface active-effects">
-      <h2>Active Cards</h2>
-      <span class="effect-tag"><app-icon name="bolt" /> Hot Hand</span
-      ><span class="effect-tag"><app-icon name="shield" /> Shield</span
-      ><span class="effect-tag"><app-icon name="chart" /> Workhorse</span>
-    </section>
-    <section class="surface">
-      <div class="section-heading"><h2>Live Scoring</h2></div>
-      <div class="segments compact" aria-label="Scoring filter">
-        @for (tab of ['All', 'Mine', 'Theirs']; track tab) {
+    <div class="match-columns"><span>Pts / proj.</span><span>Pts / proj.</span></div>
+    <section class="paired-lineups" aria-label="Paired starting lineups">
+      @for (pair of pairs; track pair.key) {
+        <div class="match-pair">
           <button
-            [class.selected]="filter() === tab"
-            [attr.aria-pressed]="filter() === tab"
-            (click)="filter.set(tab)"
+            class="match-player mine"
+            (click)="openPlayer(pair.mine)"
+            [attr.aria-label]="'View ' + pair.mine.name + ', Gridiron Kings'"
           >
-            {{ tab }}
-          </button>
-        }
-      </div>
-      <p class="muted-label">
-        {{
-          filter() === 'All'
-            ? 'Both lineups'
-            : filter() === 'Theirs'
-              ? 'Maplewood Rams'
-              : 'Your starters'
-        }}
-        · Sample scoring
-      </p>
-      @for (
-        player of showAll() ? scoringPlayers() : scoringPlayers().slice(0, 5);
-        track player.id
-      ) {
-        <button class="score-player" (click)="openPlayer(player)">
-          <app-player-art [crop]="player.crop" /><span class="player-name"
-            ><strong>{{ player.name }}</strong
-            ><small
-              >{{ player.position }} · {{ player.team }} ·
-              {{ isRival(player) ? 'Rival sample' : 'Your sample lineup' }}</small
+            <span class="match-name"
+              ><strong>{{ shortName(pair.mine) }}</strong
+              ><small
+                >{{ pair.mine.team }}
+                @if (pair.mine.active.length) {
+                  <span class="card-count">
+                    · {{ pair.mine.active.length }}
+                    {{ pair.mine.active.length === 1 ? 'card' : 'cards' }}</span
+                  >
+                }
+              </small></span
             >
-            @if (player.active.length) {
-              <span class="effect-tag">{{ player.active[0] }}</span>
-            }</span
-          ><span class="score-value"
-            ><strong>{{ player.points }}</strong
-            ><small>Proj. {{ player.projection }}</small></span
+            <span class="match-points"
+              ><strong>{{ pair.mine.points }}</strong
+              ><small>{{ pair.mine.projection }}</small></span
+            >
+          </button>
+          <span class="slot">{{ pair.slot }}</span>
+          <button
+            class="match-player theirs"
+            (click)="openPlayer(pair.theirs)"
+            [attr.aria-label]="'View ' + pair.theirs.name + ', Maplewood Rams'"
           >
+            <span class="match-points"
+              ><strong>{{ pair.theirs.points }}</strong
+              ><small>{{ pair.theirs.projection }}</small></span
+            >
+            <span class="match-name"
+              ><strong>{{ shortName(pair.theirs) }}</strong
+              ><small>{{ pair.theirs.team }}</small></span
+            >
+          </button>
+        </div>
+      }
+    </section>
+    <details class="bench">
+      <summary>Your bench</summary>
+      @for (player of bench; track player.id) {
+        <button (click)="openPlayer(player)">
+          <span>{{ player.name }}</span><strong>{{ player.points }}</strong>
         </button>
       }
-      <button class="text-action centered" (click)="showAll.set(!showAll())">
-        {{ showAll() ? 'Show less' : 'Show full lineup' }}
-      </button>
-    </section>
-    <p class="sample-note">Design preview · This scoreboard is not a live game feed.</p>
+    </details>
   </div>`,
-  styles: `
-    .match-status {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
-      margin: 16px auto 18px;
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--positive);
-    }
-    .match-status > span:last-child {
-      font-weight: 400;
-      border-left: 1px solid var(--border);
-      padding-left: 8px;
-      color: var(--muted);
-    }
-    .live-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--positive);
-    }
-    .versus-card {
-      display: flex;
-      align-items: center;
-      justify-content: space-evenly;
-      gap: 12px;
-      padding: 24px 12px;
-      background: linear-gradient(130deg, #31513c, #112e24);
-      color: #faf5e7;
-      border: 1px solid #6d8a64;
-      border-radius: 17px;
-      margin-bottom: 18px;
-    }
-    .versus-team {
-      flex: 1;
-      text-align: center;
-      min-width: 0;
-    }
-    .versus-team > app-icon {
-      color: #c9dc91;
-      width: 25px;
-      height: 25px;
-      margin-bottom: 4px;
-    }
-    .versus-team h2 {
-      font-size: 20px;
-      margin: 0;
-    }
-    .versus-team > strong {
-      font:
-        italic 700 47px/1.2 'Barlow Condensed',
-        sans-serif;
-    }
-    .versus-team p {
-      font-size: 12px;
-      color: #d8e1cf;
-      margin-bottom: 12px;
-    }
-    .versus-label {
-      font-style: italic;
-      color: #bdcabc;
-      font-size: 14px;
-    }
-    .score-track {
-      height: 4px;
-      background: #53705a;
-      border-radius: 4px;
-      width: 75%;
-      margin: auto;
-      overflow: hidden;
-    }
-    .score-track span {
-      height: 100%;
-      display: block;
-      background: #c9dc91;
-    }
-    .active-effects {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-    .active-effects h2 {
-      font-size: 18px;
-      flex-basis: 100%;
-      margin-bottom: 4px;
-    }
-    .score-player {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      width: 100%;
-      padding: 15px 0;
-      border: 0;
-      border-bottom: 1px solid var(--border);
-      background: none;
-      color: var(--text);
-      text-align: left;
-      cursor: pointer;
-    }
-    .score-player app-player-art {
-      width: 42px;
-      flex-shrink: 0;
-    }
-    .score-player .effect-tag {
-      font-size: 10px;
-      margin-top: 4px;
-    }
-    .score-value {
-      text-align: right;
-    }
-    .score-value strong {
-      font-size: 23px;
-      display: block;
-    }
-    .score-value small {
-      font-size: 10px;
-      color: var(--muted);
-    }
-    .compact {
-      margin-bottom: 15px;
-    }
-  `,
+  styleUrl: './matchup-view.scss',
 })
 export class MatchupView {
-  readonly filter = signal('All');
-  readonly showAll = signal(false);
-  readonly players = STARTERS;
-  readonly scoringPlayers = computed(() =>
-    this.filter() === 'Theirs'
-      ? RIVALS
-      : this.filter() === 'Mine'
-        ? STARTERS
-        : [...STARTERS, ...RIVALS].sort((a, b) => Number(b.points) - Number(a.points)),
+  readonly bench = BENCH;
+  readonly pairs = ['QB', 'RB', 'RB', 'WR', 'WR', 'TE', 'FLEX', 'K', 'D/ST'].map(
+    (slot, index, slots) => {
+      const occurrence = slots.slice(0, index).filter((s) => s === slot).length;
+      return {
+        key: `${slot}-${occurrence}`,
+        slot,
+        mine: STARTERS.filter((p) => p.slot === slot)[occurrence],
+        theirs: RIVALS.filter((p) => p.slot === slot)[occurrence],
+      };
+    },
   );
   private readonly dialog = inject(MatDialog);
-  isRival(player: PreviewPlayer): boolean {
-    return RIVALS.includes(player);
+  shortName(player: PreviewPlayer): string {
+    const parts = player.name.split(' ');
+    return parts.length > 1 ? `${parts[0][0]}. ${parts.slice(1).join(' ')}` : player.name;
   }
   openPlayer(player: PreviewPlayer) {
     this.dialog.open(PlayerSheet, {
       data: player,
-      width: '420px',
-      maxWidth: 'calc(100vw - 28px)',
+      width: '440px',
+      maxWidth: 'calc(100vw - 24px)',
       panelClass: 'stadium-dialog',
     });
   }

@@ -57,6 +57,16 @@ button,
 a {
   -webkit-tap-highlight-color: transparent;
 }
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+strong,
+b {
+  font-variant-numeric: tabular-nums;
+}
 a:focus-visible,
 button:focus-visible {
   outline: 3px solid var(--positive);

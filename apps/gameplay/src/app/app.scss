@@ -6,7 +6,7 @@
   margin: 0 auto;
 }
 header {
-  padding: max(24px, env(safe-area-inset-top)) 20px 18px;
+  padding: max(8px, env(safe-area-inset-top)) 12px 8px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -16,13 +16,19 @@ header [mat-stroked-button] {
   min-height: 44px;
 }
 .wordmark {
+  position: relative;
+  overflow: hidden;
   display: flex;
   align-items: center;
   flex: 0 0 132px;
-  min-height: 56px;
+  height: 44px;
+  min-height: 44px;
   text-decoration: none;
 }
 .wordmark img {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
   display: block;
   width: 132px;
   height: auto;
@@ -41,7 +47,7 @@ header [mat-stroked-button] {
   display: block;
 }
 main {
-  padding: 20px 20px 112px;
+  padding: 12px 12px 88px;
 }
 nav {
   position: fixed;
@@ -51,24 +57,24 @@ nav {
   width: 100%;
   max-width: 520px;
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  padding: 10px 8px max(12px, env(safe-area-inset-bottom));
+  grid-template-columns: repeat(5, 1fr);
+  padding: 6px 4px max(6px, env(safe-area-inset-bottom));
   border-top: 1px solid var(--border);
   background: var(--surface);
   z-index: 10;
 }
 nav a {
   position: relative;
-  min-height: 54px;
+  min-height: 48px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 3px;
+  gap: 2px;
   justify-content: center;
   color: var(--muted);
   text-decoration: none;
   border-radius: 12px;
-  font-size: 0.875rem;
+  font-size: 12px;
   font-weight: 650;
 }
 .nav-symbol {
@@ -89,8 +95,8 @@ nav a.selected::after {
 }
 .week-context {
   border-left: 1px solid var(--border);
-  padding-left: 15px;
-  margin-left: 18px;
+  padding-left: 10px;
+  margin-left: 10px;
   flex: 1;
   font-size: 14px;
   color: var(--text);
@@ -106,8 +112,8 @@ nav a.selected::after {
 .settings-link {
   display: grid;
   place-items: center;
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
   color: var(--text);
   text-decoration: none;

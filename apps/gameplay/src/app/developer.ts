@@ -3,10 +3,11 @@ import { StatusApi, ServiceStatus } from './api/status-api';
 import { Component, inject, signal } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { ServiceHealthPanel } from './service-health-panel';
+import { RouterLink } from '@angular/router';
 
 @Component({
   standalone: true,
-  imports: [MatButtonModule, ServiceHealthPanel],
+  imports: [MatButtonModule, ServiceHealthPanel, RouterLink],
   template: `<h1>Developer settings</h1>
     <section class="connection">
       <h2>Appearance</h2>
@@ -45,7 +46,11 @@ import { ServiceHealthPanel } from './service-health-panel';
         {{ loading() ? 'Checking…' : 'Check connection' }}
       </button>
     </section>
-    <app-service-health />`,
+    <app-service-health />
+    <section class="connection">
+      <h2>Football data</h2>
+      <a mat-stroked-button routerLink="/developer/players">Inspect player directory</a>
+    </section>`,
 })
 export class Developer {
   readonly theme = inject(App);

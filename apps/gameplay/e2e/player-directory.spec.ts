@@ -7,8 +7,8 @@ test('directory reads persisted identities through the BFF with historical/unive
   page.on('response', (response) => {
     if (response.url().includes('/api/ui/players') && response.ok()) responses.push(response.url());
   });
-  await page.goto('/league');
-  await page.getByRole('link', { name: 'Player Directory', exact: true }).click();
+  await page.goto('/developer');
+  await page.getByRole('link', { name: 'Inspect player directory', exact: true }).click();
   const players = page.getByRole('region', { name: 'Football players' });
   await expect(players.getByText('Alex Mercer', { exact: true })).toBeVisible();
   await expect(page.getByText('Development fixture · Fictional football players')).toBeVisible();
@@ -38,7 +38,7 @@ test('directory loading failure is honest and retry recovers', async ({ page }) 
       body: '{"title":"Player directory unavailable"}',
     }),
   );
-  await page.goto('/players');
+  await page.goto('/players?source=directory');
   await expect(page.getByRole('alert')).toContainText('Players unavailable');
   await expect(page.locator('.directory-player')).toHaveCount(0);
   await page.unroute('**/api/ui/players*');
