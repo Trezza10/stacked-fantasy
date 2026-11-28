@@ -213,6 +213,53 @@
           }
         },
         "type": "object"
+      },
+      "ServiceHealth": {
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "status"
+        ],
+        "type": "object"
+      },
+      "ServiceHealthOverview": {
+        "properties": {
+          "checkedAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "contractVersion": {
+            "format": "int32",
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ]
+          },
+          "services": {
+            "items": {
+              "$ref": "#/components/schemas/ServiceHealth"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "contractVersion",
+          "checkedAt",
+          "services"
+        ],
+        "type": "object"
       }
     }
   },
@@ -283,6 +330,26 @@
               }
             },
             "description": "Service Unavailable"
+          }
+        },
+        "tags": [
+          "Stacked.UI.Gateway"
+        ]
+      }
+    },
+    "/api/ui/services": {
+      "get": {
+        "operationId": "GetDevelopmentServices",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServiceHealthOverview"
+                }
+              }
+            },
+            "description": "OK"
           }
         },
         "tags": [

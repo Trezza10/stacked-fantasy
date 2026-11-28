@@ -10,10 +10,35 @@ const dotnet =
 const secret = randomBytes(48).toString("hex");
 const children = [];
 let directoryMode = "normal";
+let directoryHealth = "healthy";
 const universeId = "a1000000-0000-4000-8000-000000000001";
 const mock = createServer((request, response) => {
   response.setHeader("content-type", "application/json");
-  if (request.url === "/api/v1/universes") {
+  if (request.url === "/player-directory/health") {
+    if (directoryHealth === "timeout") {
+      setTimeout(
+        () =>
+          response.end(
+            JSON.stringify({ status: "healthy", service: "player-directory" }),
+          ),
+        2500,
+      );
+      return;
+    }
+    response.statusCode = directoryHealth === "unavailable" ? 503 : 200;
+    response.end(
+      directoryHealth === "malformed"
+        ? "{invalid"
+        : JSON.stringify({
+            status:
+              directoryHealth === "wrong-service" ? "healthy" : directoryHealth,
+            service:
+              directoryHealth === "wrong-service"
+                ? "league"
+                : "player-directory",
+          }),
+    );
+  } else if (request.url === "/api/v1/universes") {
     response.end(
       directoryMode === "invalid-json"
         ? "{invalid"
@@ -88,7 +113,7 @@ async function start(port, environment) {
       env: {
         ...process.env,
         Services__League: "http://127.0.0.1:5198",
-        Services__PlayerDirectory: "http://127.0.0.1:5198",
+        Services__PlayerDirectory: "http://127.0.0.1:5198/player-directory/",
         ASPNETCORE_ENVIRONMENT: environment,
         Authentication__Authority: "",
         Authentication__TestSigningKey: secret,
@@ -121,6 +146,23 @@ try {
     "League service unavailable",
   );
   await status("/api/admin/anything", 404);
+  const offlineServices = await (await status("/api/ui/services", 200)).json();
+  assert.equal(
+    offlineServices.services.find((s) => s.id === "gateway").status,
+    "healthy",
+  );
+  assert.equal(
+    offlineServices.services.find((s) => s.id === "league").status,
+    "unavailable",
+  );
+  assert.equal(
+    offlineServices.services.find((s) => s.id === "player-directory").status,
+    "unavailable",
+  );
+  assert.equal(
+    offlineServices.services.find((s) => s.id === "competition").status,
+    "not-implemented",
+  );
   assert.equal(
     (await (await status("/api/ui/players", 503)).json()).code,
     "player_directory_unavailable",
@@ -142,6 +184,38 @@ try {
   const result = await (await status("/api/ui/status", 200)).json();
   assert.equal(result.league.service, "Stacked.League");
   assert.equal(result.gateway, "healthy");
+  const healthResponse = await status("/api/ui/services", 200);
+  assert.equal(healthResponse.headers.get("cache-control"), "no-store");
+  const healthyServices = await healthResponse.json();
+  assert.equal(healthyServices.services.length, 12);
+  assert.equal(
+    healthyServices.services.find((s) => s.id === "league").status,
+    "healthy",
+  );
+  assert.equal(
+    healthyServices.services.find((s) => s.id === "player-directory").status,
+    "healthy",
+  );
+  assert.ok(!JSON.stringify(healthyServices).includes("5198"));
+  for (const state of [
+    "unavailable",
+    "malformed",
+    "degraded",
+    "wrong-service",
+    "timeout",
+  ]) {
+    directoryHealth = state;
+    const partial = await (await status("/api/ui/services", 200)).json();
+    assert.equal(
+      partial.services.find((s) => s.id === "league").status,
+      "healthy",
+    );
+    assert.equal(
+      partial.services.find((s) => s.id === "player-directory").status,
+      "unavailable",
+    );
+  }
+  directoryHealth = "healthy";
   const directory = await status("/api/ui/players?asOf=2024-10-01", 200);
   assert.equal(directory.headers.get("cache-control"), "no-store");
   assert.equal((await directory.json()).selection.universe.id, universeId);
@@ -173,6 +247,7 @@ try {
   await start(5196, "Production");
   await status("/api/admin/status", 401, token("system-admin"), 5196);
   await status("/openapi/v1.json", 404, undefined, 5196);
+  await status("/api/ui/services", 404, undefined, 5196);
   console.log(
     "PASS: composition, downstream failure, explicit proxy, 401/403/admin, invalid/expired signatures and production fail-closed policy.",
   );

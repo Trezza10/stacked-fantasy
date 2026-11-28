@@ -1,0 +1,9 @@
+# Developer service status
+
+Owner-requested refinement of B080's development diagnostics. Settings → Microservices lists every logical service from the specification. UI Gateway/BFF/Realtime is one deployment. League and Player Directory are checked through their actual `/health` endpoints; their health checks read their owned stores. Services without an implementation are explicitly **Not implemented**, never reported as failed or healthy.
+
+The development-only `/api/ui/services` BFF query checks the two downstream services concurrently, with a two-second deadline per probe, and returns an independent state for each service. A successful gateway response confirms that gateway process is responding; it does not assert completion of all gateway features. HTTP errors, malformed health payloads, wrong service identity, non-healthy status and timeouts produce **Unavailable**. Responses are `no-store`; raw internal URLs, credentials and exception details are never returned. The route does not exist in Production and exposes no operational commands or internal reverse-proxy route.
+
+Refresh checks again on demand. The page shows the last check time. A failed refresh clears the old list instead of leaving stale green statuses. No polling is performed outside Settings. The existing connection check and theme controls remain separate from gameplay. Register a new real probe and update its tests when implementing each future service; do not simply change its planned label.
+
+Gateway integration tests cover healthy, offline, malformed, non-healthy and partial failure responses, planned services, no caching and Production 404. Browser tests cover real local health, partial failure, refresh/recovery, endpoint failure with no stale states, and separation from gameplay at both phone widths. Existing Day/Night accessibility/screenshots include Settings. Physical-device review remains an owner check.
