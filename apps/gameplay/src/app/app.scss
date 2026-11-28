@@ -1,0 +1,67 @@
+:host {
+  display: block;
+}
+.shell {
+  max-width: 640px;
+  margin: 0 auto;
+}
+header {
+  padding: max(20px, env(safe-area-inset-top)) 22px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--border);
+}
+header [mat-stroked-button] {
+  min-height: 44px;
+}
+.wordmark {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 1.9rem;
+  font-weight: 950;
+  font-style: italic;
+  letter-spacing: -0.1rem;
+  text-decoration: none;
+  color: var(--text);
+}
+.wordmark span {
+  color: var(--positive);
+}
+main {
+  padding: 28px 22px 130px;
+}
+nav {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 640px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  padding: 10px 8px max(12px, env(safe-area-inset-bottom));
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+  z-index: 10;
+}
+nav a {
+  min-height: 54px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  justify-content: center;
+  color: var(--muted);
+  text-decoration: none;
+  border-radius: 12px;
+  font-size: 0.875rem;
+  font-weight: 650;
+}
+.nav-symbol {
+  font-size: 1.5rem;
+  line-height: 1.1;
+}
+nav a.selected {
+  background: var(--accent-soft);
+  color: var(--text);
+}

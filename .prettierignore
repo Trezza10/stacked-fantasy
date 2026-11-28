@@ -1,0 +1,13 @@
+.tools
+.dev
+node_modules
+apps/gameplay/node_modules
+apps/gameplay/dist
+apps/gameplay/test-results
+apps/gameplay/playwright-report
+apps/gameplay/src/app/api/schema.d.ts
+backend/**/bin
+backend/**/obj
+contracts
+design
+jira
