@@ -21,6 +21,11 @@ builder.Services.AddHttpClient<PlayerDirectoryClient>(client =>
     client.BaseAddress = new Uri(builder.Configuration["Services:PlayerDirectory"] ?? "http://player-directory");
     client.Timeout = TimeSpan.FromSeconds(3);
 }).AddServiceDiscovery();
+builder.Services.AddHttpClient("player-directory-health", client =>
+{
+    client.BaseAddress = new Uri(builder.Configuration["Services:PlayerDirectory"] ?? "http://player-directory");
+    client.Timeout = TimeSpan.FromSeconds(3);
+}).AddServiceDiscovery();
 var app = builder.Build();
 app.UseExceptionHandler();
 app.UseStatusCodePages();
@@ -33,6 +38,7 @@ app.UseAuthentication();
 app.UseAuthorization();
 app.MapGet("/health", () => Results.Ok(new { status = "healthy", service = "gateway" })).AllowAnonymous();
 app.MapStatusEndpoints();
+app.MapServiceHealthEndpoints();
 app.MapPlayerDirectoryEndpoints();
 app.MapGet("/api/admin/status", () => Results.Ok(new { status = "healthy" })).RequireAuthorization("Admin");
 app.MapReverseProxy();

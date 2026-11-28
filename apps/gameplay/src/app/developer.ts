@@ -2,10 +2,11 @@ import { App } from './app';
 import { StatusApi, ServiceStatus } from './api/status-api';
 import { Component, inject, signal } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
+import { ServiceHealthPanel } from './service-health-panel';
 
 @Component({
   standalone: true,
-  imports: [MatButtonModule],
+  imports: [MatButtonModule, ServiceHealthPanel],
   template: `<h1>Developer settings</h1>
     <section class="connection">
       <h2>Appearance</h2>
@@ -43,7 +44,8 @@ import { MatButtonModule } from '@angular/material/button';
       <button mat-flat-button (click)="checkConnection()" [disabled]="loading()">
         {{ loading() ? 'Checking…' : 'Check connection' }}
       </button>
-    </section>`,
+    </section>
+    <app-service-health />`,
 })
 export class Developer {
   readonly theme = inject(App);
