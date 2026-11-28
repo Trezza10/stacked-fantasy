@@ -69,6 +69,7 @@ import { CARDS, STARTERS, STANDINGS } from './preview-data';
       }
     </section>
     <div class="league-links">
+      <a routerLink="/players">Player Directory</a>
       <a routerLink="/waivers">Waiver Wire</a><a routerLink="/trades">Trade Center</a
       ><a routerLink="/activity">League Activity</a><a routerLink="/profile">Team Profile</a>
     </div>

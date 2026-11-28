@@ -5,8 +5,9 @@ STK-B003 uses PostgreSQL 18.7 (EDB Windows binary archive), EF Core 10.0.15 / Np
 ## Ownership and credentials
 
 - League owns `stacked_league`, its EF context, migration history, schema and restricted `stacked_league` login.
+- Player Directory (B008) owns `stacked_players`, a separate restricted login, and its own EF migrations/history. Only its migration/service processes receive that connection string. See `PLAYER_DIRECTORY.md`.
 - Gateway has no database or connection string. Future stateful services must receive their own database/login, with PUBLIC connection/schema privileges revoked; never reuse League credentials.
-- `stacked_admin` is used only by local provisioning/reset scripts. Its password is not passed to Aspire services. Both random passwords live in ignored `.dev/database.json`, readable only by the creating Windows account and SYSTEM. No secrets are tracked or printed by the scripts.
+- `stacked_admin` is used only by local provisioning/reset scripts. Its password is not passed to Aspire services. Random passwords live in ignored `.dev/database.json`, readable only by the creating Windows account and SYSTEM. No secrets are tracked or printed by the scripts.
 - PostgreSQL listens only on `127.0.0.1:55432`. Tailscale continues to expose only Angular on 4200. Internal database/admin access is not forwarded to phones.
 - `.tools/postgres` holds binaries. `.dev/postgres/data` holds durable data. Preserve `.dev/database.json` with the cluster; neither belongs in Git. Losing that file does not trigger automatic credential replacement or deletion.
 

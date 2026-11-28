@@ -6,6 +6,7 @@ catch { throw 'Start scripts/dev-start.ps1 in another terminal before running th
 $env:PLAYWRIGHT_BROWSERS_PATH = Join-Path $RepoRoot '.tools/playwright'
 $env:STACKED_DOTNET = Get-DotnetPath
 & "$PSScriptRoot/db-test.ps1"
+& "$PSScriptRoot/player-directory-test.ps1"
 & (Get-NodePath) "$PSScriptRoot/backend-smoke.mjs"
 Assert-NativeExit 'Gateway failure integration check'
 Push-Location "$RepoRoot/apps/gameplay"

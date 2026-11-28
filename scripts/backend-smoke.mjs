@@ -9,9 +9,38 @@ const dotnet =
   process.env.STACKED_DOTNET || path.join(root, ".tools/dotnet/dotnet.exe");
 const secret = randomBytes(48).toString("hex");
 const children = [];
+let directoryMode = "normal";
+const universeId = "a1000000-0000-4000-8000-000000000001";
 const mock = createServer((request, response) => {
   response.setHeader("content-type", "application/json");
-  if (request.url === "/health")
+  if (request.url === "/api/v1/universes") {
+    response.end(
+      directoryMode === "invalid-json"
+        ? "{invalid"
+        : JSON.stringify([
+            {
+              id: universeId,
+              name: "Contract test reference",
+              sourceKind: "synthetic-fixture",
+            },
+          ]),
+    );
+  } else if (
+    request.url.startsWith(`/api/v1/universes/${universeId}/players?`)
+  ) {
+    response.end(
+      JSON.stringify({
+        contractVersion: directoryMode === "future-version" ? 2 : 1,
+        universe: {
+          id: universeId,
+          name: "Contract test reference",
+          sourceKind: "synthetic-fixture",
+        },
+        asOf: "2024-10-01",
+        players: [],
+      }),
+    );
+  } else if (request.url === "/health")
     response.end(JSON.stringify({ status: "healthy", service: "league" }));
   else if (request.url === "/api/v1/status")
     response.end(
@@ -59,6 +88,7 @@ async function start(port, environment) {
       env: {
         ...process.env,
         Services__League: "http://127.0.0.1:5198",
+        Services__PlayerDirectory: "http://127.0.0.1:5198",
         ASPNETCORE_ENVIRONMENT: environment,
         Authentication__Authority: "",
         Authentication__TestSigningKey: secret,
@@ -91,6 +121,10 @@ try {
     "League service unavailable",
   );
   await status("/api/admin/anything", 404);
+  assert.equal(
+    (await (await status("/api/ui/players", 503)).json()).code,
+    "player_directory_unavailable",
+  );
   await status("/api/admin/status", 401);
   await status("/api/admin/status", 403, token("manager"));
   await status("/api/admin/status", 401, token("system-admin", -5));
@@ -108,6 +142,25 @@ try {
   const result = await (await status("/api/ui/status", 200)).json();
   assert.equal(result.league.service, "Stacked.League");
   assert.equal(result.gateway, "healthy");
+  const directory = await status("/api/ui/players?asOf=2024-10-01", 200);
+  assert.equal(directory.headers.get("cache-control"), "no-store");
+  assert.equal((await directory.json()).selection.universe.id, universeId);
+  const invalidDate = await status("/api/ui/players?asOf=not-a-date", 400);
+  assert.match(
+    invalidDate.headers.get("content-type"),
+    /application\/problem\+json/,
+  );
+  await status("/api/ui/players?universeId=not-an-id", 400);
+  await status(
+    "/api/ui/players?universeId=00000000-0000-0000-0000-000000000000",
+    404,
+  );
+  await status("/api/v1/universes", 404);
+  directoryMode = "invalid-json";
+  await status("/api/ui/players", 503);
+  directoryMode = "future-version";
+  await status("/api/ui/players", 503);
+  directoryMode = "normal";
   assert.equal(
     (
       await (

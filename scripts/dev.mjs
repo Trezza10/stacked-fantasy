@@ -23,7 +23,7 @@ async function requirePort(port) {
     server.listen(port, '127.0.0.1', () => server.close(resolve));
   });
 }
-for (const port of [4200, 5100, 5101]) await requirePort(port);
+for (const port of [4200, 5100, 5101, 5102]) await requirePort(port);
 mkdirSync(path.dirname(state), { recursive: true });
 writeFileSync(state, JSON.stringify({pid:process.pid, root, startedAt:new Date().toISOString(), previewHost}, null, 2));
 const children = [];

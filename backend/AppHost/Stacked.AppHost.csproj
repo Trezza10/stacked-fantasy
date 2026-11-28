@@ -2,6 +2,7 @@
   <PropertyGroup><OutputType>Exe</OutputType><AspireUseCliBundle>false</AspireUseCliBundle><TargetFramework>net10.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable><IsAspireHost>true</IsAspireHost></PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="../services/Stacked.League/Stacked.League.csproj" />
+    <ProjectReference Include="../services/Stacked.PlayerDirectory/Stacked.PlayerDirectory.csproj" />
     <ProjectReference Include="../gateways/Stacked.UI.Gateway/Stacked.UI.Gateway.csproj" />
   </ItemGroup>
 </Project>

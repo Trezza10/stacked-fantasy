@@ -2,4 +2,5 @@
   <Project Path="backend/AppHost/Stacked.AppHost.csproj" />
   <Project Path="backend/gateways/Stacked.UI.Gateway/Stacked.UI.Gateway.csproj" />
   <Project Path="backend/services/Stacked.League/Stacked.League.csproj" />
+  <Project Path="backend/services/Stacked.PlayerDirectory/Stacked.PlayerDirectory.csproj" />
 </Solution>

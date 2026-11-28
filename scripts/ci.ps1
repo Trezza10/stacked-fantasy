@@ -23,6 +23,7 @@ try {
     }
     if(!$ready) { throw 'Development stack did not become ready. Inspect .dev/ci-out.log and ci-error.log.' }
     & "$PSScriptRoot/db-test.ps1"
+    & "$PSScriptRoot/player-directory-test.ps1"
     Push-Location "$RepoRoot/apps/gameplay"
     try { & (Get-NodePath) node_modules/@playwright/test/cli.js test; Assert-NativeExit 'Mobile accessibility, theme and transport checks' } finally { Pop-Location }
   } finally {
