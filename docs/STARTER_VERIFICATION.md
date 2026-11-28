@@ -1,5 +1,9 @@
 # Starter verification — November 28, 2026
 
+## Completed M0 implementation
+
+See `docs/M0_STATUS.md` for the complete ticket-by-ticket evidence, owner-reported phone checks, successful fresh-checkout startup and the GitHub PR/CI links. The foundation suite now includes 16 browser tests, both-theme accessibility scans and screenshots across all shell routes, isolated browser contexts and actual SignalR WebSocket proxying. Generated client/contract and lint checks are required by the build. A full gateway security/failure/composition harness also passes. Historical notes below remain for provenance and are superseded by the M0 status.
+
 ## STK-B003 update
 
 PostgreSQL ownership, migrations, isolation, persistence, guarded reset, outage recovery and UI regression checks passed locally. Detailed acceptance evidence is in `docs/decisions/0003-service-owned-postgres.md`; commands and local credentials/data boundaries are in `docs/DATABASES.md`. This supersedes the original statement that no database exists. Product gameplay remains unimplemented.

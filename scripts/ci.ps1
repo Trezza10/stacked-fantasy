@@ -30,3 +30,6 @@ try {
     & "$PSScriptRoot/db-stop.ps1"
   }
 } finally { Pop-Location }
+# Expected probes (such as pg_ctl status on an already stopped cluster) must not
+# leak a stale native exit code into GitHub's PowerShell wrapper after success.
+$global:LASTEXITCODE = 0

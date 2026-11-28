@@ -21,3 +21,11 @@ Original mockups remain in `design/references`. This milestone supplies the shel
 Manual reports are attributed to the owner, not presented as agent-run physical-device tests. Additional real-device regression tests are appropriate as gameplay, touch gestures and native functionality arrive. No claim is made of completed authentication for real leagues or production readiness.
 
 The next milestone is M1 — Football Replay Lab, beginning with B008 after owner review.
+
+## Final verification and review
+
+- Local foundation run: build, contract drift, ESLint, formatting, gateway authorization/composition, database checks and all 16 browser tests passed. Both Stadium themes and all shell routes have screenshots and WCAG evidence.
+- Fresh checkout: cloned the public feature branch into a separate directory, installed both frozen dependency sets, rebuilt all projects, created a separate empty PostgreSQL cluster, applied migrations through Aspire, served real BFF responses and passed database-isolation checks. No previous application build outputs, credentials or data were copied. The installed SDK, NuGet/pnpm cache and checksum-verified PostgreSQL archive were reused as normal dependency caches.
+- GitHub: https://github.com/Trezza10/stacked-fantasy . M0 review: https://github.com/Trezza10/stacked-fantasy/pull/1 . Current remote CI results are in that PR's Checks tab; CI must be green before merge.
+- The first remote run completed all 16 tests but exposed a stale native exit code during already-stopped database cleanup. The shutdown/CI success path was corrected and repeated-stop success verified; the corrected run is attached to the PR.
+- Owner review/merge remains the release-workflow gate. No automatic merge, playtest deployment, live Jira transition or M1 work is included.

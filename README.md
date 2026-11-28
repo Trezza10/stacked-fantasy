@@ -6,12 +6,16 @@ Aspire now orchestrates the three processes and supplies League service discover
 
 ## Run locally
 
+Repository: [Trezza10/stacked-fantasy](https://github.com/Trezza10/stacked-fantasy). The M0 implementation is on `feature/m0-foundation` in [PR #1](https://github.com/Trezza10/stacked-fantasy/pull/1) pending owner review. Check out that branch until it is merged.
+
 ```powershell
 .\scripts\setup.ps1
 .\scripts\dev-start.ps1
 ```
 
 Open **http://localhost:4200**. Keep the terminal open; Ctrl+C stops the stack. Node 24 LTS and Git are required; setup installs pinned repository-local .NET/pnpm tools. This PC can also use Codex's bundled Node runtime. No Docker required for this initial shell.
+
+On a fresh checkout, `dev-start.ps1` runs setup automatically when dependencies are missing. A compatible installed pinned SDK is reused; otherwise setup installs the repository-local SDK. Stop an existing dev stack before running the self-contained `scripts/ci.ps1` checks.
 
 ## Test and prompt from your phone
 
