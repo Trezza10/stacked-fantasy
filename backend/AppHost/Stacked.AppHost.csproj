@@ -5,4 +5,3 @@
     <ProjectReference Include="../gateways/Stacked.UI.Gateway/Stacked.UI.Gateway.csproj" />
   </ItemGroup>
 </Project>
-

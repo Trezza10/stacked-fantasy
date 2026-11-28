@@ -45,4 +45,3 @@ This is a development foundation, not a playable fantasy game. Roster, matchup a
 See [Starter architecture and deferred work](docs/decisions/0001-starter-foundation.md). The complete original v1.1 handoff is preserved in [Specification](STACKED_FANTASY_SPEC.md), [Backlog](STACKED_FANTASY_JIRA_BACKLOG.md), [Design](design/README.md), [Card catalog](docs/CARD_CATALOG.md) and [Original handoff README](docs/HANDOFF_README.md). Future coding sessions should start with [AGENTS.md](AGENTS.md).
 
 See [M0 acceptance status](docs/M0_STATUS.md) for checks and the GitHub review/CI result. No secrets, runtime data or downloaded SDKs belong in source control.
-

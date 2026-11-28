@@ -7,4 +7,3 @@ public sealed class LeagueDbContextModelSnapshot : ModelSnapshot
 {
     protected override void BuildModel(ModelBuilder modelBuilder) => InitialStore.BuildInitialModel(modelBuilder);
 }
-

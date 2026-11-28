@@ -16,4 +16,3 @@ This is a local development adapter, not a production database deployment. Produ
 - Local credentials have non-inherited ACL grants for the creating Windows account and SYSTEM, and remain under ignored `.dev`. Gateway receives no database connection string.
 - Workspace/Angular builds, EF pending-model check, 10 mobile browser tests and private HTTPS API checks passed. A real database outage returned HTTP 503 through the BFF; restarting PostgreSQL recovered without restarting the app.
 - Known existing build warning: Aspire ASPIRE010 for the intentionally selected SDK runtime mode. No live Jira status update, remote CI execution, deployment or new physical-phone test was performed. The preview is left running.
-

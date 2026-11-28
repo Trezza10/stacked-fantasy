@@ -53,4 +53,3 @@ Stop the application first. This command refuses any environment except Developm
 This erases local League data. The command without confirmation and any non-Development environment fail before the destructive operation. PostgreSQL roles, cluster and other databases remain intact. Do not change these guards to use this script with a hosted environment.
 
 The isolation test creates a temporary admin-owned `stacked_isolation_probe`, proves the League login cannot connect to it or the admin database, then drops only that temporary test database. Do not run this developer script against shared/hosted data.
-

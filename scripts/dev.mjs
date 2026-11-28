@@ -80,5 +80,3 @@ try {
   }
   if (previewHost) console.log(`Private phone URL (after Tailscale Serve setup): https://${previewHost}`);
 } catch(error) { console.error(error.message); cleanup(); process.exit(1); }
-
-

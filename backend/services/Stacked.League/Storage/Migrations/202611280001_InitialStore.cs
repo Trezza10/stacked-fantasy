@@ -30,4 +30,3 @@ public sealed class InitialStore : Migration
         });
     }
 }
-

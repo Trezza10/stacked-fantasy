@@ -1,5 +1,8 @@
 name: M0 foundation checks
-on: [push, pull_request]
+on:
+  push:
+    branches: [main]
+  pull_request:
 permissions:
   contents: read
 jobs:
@@ -39,5 +42,3 @@ jobs:
             apps/gameplay/playwright-report
             .dev/ci-out.log
             .dev/ci-error.log
-
-
