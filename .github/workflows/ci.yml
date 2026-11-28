@@ -1,0 +1,43 @@
+name: M0 foundation checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  foundation:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-node@v7.1.0
+        with:
+          node-version: '24'
+      - uses: actions/setup-dotnet@v6.1.0
+        with:
+          global-json-file: global.json
+      - uses: pnpm/action-setup@v6.1.1
+        with:
+          version: 11.25.0
+      - name: Install workspace tooling
+        run: pnpm install --frozen-lockfile
+      - name: Install Angular dependencies
+        working-directory: apps/gameplay
+        run: pnpm install --frozen-lockfile
+      - name: Install test browser
+        working-directory: apps/gameplay
+        run: pnpm exec playwright install chromium
+        env:
+          PLAYWRIGHT_BROWSERS_PATH: ${{ github.workspace }}/.tools/playwright
+      - name: Build, lint, contracts and integration checks
+        shell: pwsh
+        run: ./scripts/ci.ps1
+      - uses: actions/upload-artifact@v7.0.2
+        if: always()
+        with:
+          name: stadium-mobile-evidence
+          path: |
+            apps/gameplay/test-results
+            apps/gameplay/playwright-report
+            .dev/ci-out.log
+            .dev/ci-error.log
+
+

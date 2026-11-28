@@ -1,0 +1,16 @@
+<div class="shell">
+  <header>
+    <a class="wordmark" routerLink="/league" aria-label="Stacked Fantasy home"
+      >STACKED<span>.</span></a
+    ><a mat-stroked-button routerLink="/developer">Settings</a>
+  </header>
+  <main id="main"><router-outlet /></main>
+  <nav aria-label="Main navigation">
+    @for (tab of tabs; track tab.path) {
+      <a [routerLink]="tab.path" routerLinkActive="selected" ariaCurrentWhenActive="page"
+        ><span class="nav-symbol" aria-hidden="true">{{ tab.symbol }}</span
+        >{{ tab.label }}</a
+      >
+    }
+  </nav>
+</div>
