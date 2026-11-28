@@ -1,5 +1,6 @@
 import { Component, DestroyRef, computed, inject, signal } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { MatDialog } from '@angular/material/dialog';
 import { MatButtonModule } from '@angular/material/button';
 import { PlayerDirectoryApi, DirectoryScreen } from '../api/player-directory-api';
@@ -12,17 +13,6 @@ import { AcquisitionSheet } from './acquisition-sheet';
   imports: [MatButtonModule, PlayerArt],
   template: `<div class="preview-page players-page">
     <h1>Players</h1>
-    <div class="source-switch" aria-label="Player source">
-      @for (mode of ['league', 'directory']; track mode) {
-        <button
-          [class.selected]="source() === mode"
-          [attr.aria-pressed]="source() === mode"
-          (click)="changeSource(mode)"
-        >
-          {{ mode === 'league' ? 'League preview' : 'Directory' }}
-        </button>
-      }
-    </div>
     <input
       class="player-search"
       type="search"
@@ -34,8 +24,8 @@ import { AcquisitionSheet } from './acquisition-sheet';
     <div class="player-tabs" aria-label="Player list filter">
       @for (tab of tabs(); track tab) {
         <button
-          [class.selected]="selected() === tab"
-          [attr.aria-pressed]="selected() === tab"
+          [class.selected]="isSelectedTab(tab)"
+          [attr.aria-pressed]="isSelectedTab(tab)"
           (click)="chooseTab(tab)"
         >
           {{ tab }}
@@ -47,6 +37,17 @@ import { AcquisitionSheet } from './acquisition-sheet';
     </div>
     @if (selected() !== 'Drafts') {
       <div class="player-tools">
+        @if (source() === 'league' && selected() !== 'Watchlist') {
+          <select
+            aria-label="Player availability"
+            [value]="selected()"
+            (change)="filterAvailability($event)"
+          >
+            @for (filter of ['Available', 'All', 'Free agents', 'Waivers']; track filter) {
+              <option [selected]="selected() === filter">{{ filter }}</option>
+            }
+          </select>
+        }
         <select
           aria-label="Filter by position"
           [value]="position()"
@@ -59,8 +60,14 @@ import { AcquisitionSheet } from './acquisition-sheet';
           @if (source() === 'league') {
             <option>Projection</option>
           }
-          <option>Name</option></select
-        ><span>{{ players().length }} players</span>
+          <option>Name</option>
+        </select>
+      </div>
+      <div class="list-caption">
+        <span>{{ players().length }} players</span>
+        @if (source() === 'league') {
+          <span>Proj.</span>
+        }
       </div>
     }
     @if (source() === 'directory' && selected() !== 'Drafts' && loading()) {
@@ -136,7 +143,10 @@ import { AcquisitionSheet } from './acquisition-sheet';
               (click)="openPlayer(player)"
               [attr.aria-label]="'View ' + player.name"
             >
-              <app-player-art [crop]="player.crop" /><span
+              @if (player.crop) {
+                <app-player-art [crop]="player.crop" />
+              }
+              <span
                 ><strong>{{ player.name }}</strong
                 ><small
                   >{{ player.position }} · {{ player.team }}
@@ -170,6 +180,8 @@ import { AcquisitionSheet } from './acquisition-sheet';
               >
                 {{ player.availability === 'Waivers' ? 'Claim' : 'Add' }}
               </button>
+            } @else if (source() === 'league') {
+              <span class="action-spacer" aria-hidden="true"></span>
             }
           </article>
         } @empty {
@@ -182,27 +194,6 @@ import { AcquisitionSheet } from './acquisition-sheet';
     }
   </div>`,
   styles: `
-    .source-switch {
-      display: flex;
-      gap: 4px;
-      margin-bottom: 8px;
-    }
-    .source-switch button {
-      border: 0;
-      border-radius: 6px;
-      padding: 6px 10px;
-      background: none;
-      color: var(--muted);
-      min-height: 44px;
-      font:
-        600 12px Inter,
-        sans-serif;
-      cursor: pointer;
-    }
-    .source-switch button.selected {
-      background: var(--accent-soft);
-      color: var(--text);
-    }
     .player-search {
       width: 100%;
       height: 44px;
@@ -217,10 +208,9 @@ import { AcquisitionSheet } from './acquisition-sheet';
     }
     .player-tabs {
       display: flex;
-      gap: 2px;
-      overflow: auto;
-      margin: 4px 0;
-      scrollbar-width: none;
+      gap: 24px;
+      margin: 8px 0;
+      border-bottom: 1px solid var(--border);
     }
     .player-tabs button {
       flex-shrink: 0;
@@ -229,7 +219,7 @@ import { AcquisitionSheet } from './acquisition-sheet';
       border: 0;
       border-bottom: 2px solid transparent;
       color: var(--muted);
-      padding: 6px 10px;
+      padding: 6px 0;
       font:
         600 12px Inter,
         sans-serif;
@@ -246,35 +236,28 @@ import { AcquisitionSheet } from './acquisition-sheet';
       margin-bottom: 8px;
     }
     .player-tools select {
+      flex: 1;
+      min-width: 0;
       min-height: 44px;
       border: 1px solid var(--border);
       border-radius: 7px;
       color: var(--text);
       background: var(--surface);
       padding: 4px;
-      max-width: 40%;
       font:
         12px Inter,
         sans-serif;
     }
-    .player-tools > span {
-      margin-left: auto;
-      color: var(--muted);
-      font-size: 11px;
-      white-space: nowrap;
-    }
     .player-list {
       background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      overflow: hidden;
+      border-top: 1px solid var(--border);
     }
     .pool-player {
       display: flex;
       gap: 4px;
       align-items: center;
       min-height: 66px;
-      padding: 6px 7px;
+      padding: 6px 0;
       border-bottom: 1px solid var(--border);
     }
     .pool-player:last-child {
@@ -315,7 +298,7 @@ import { AcquisitionSheet } from './acquisition-sheet';
     }
     .projection {
       font-size: 15px;
-      min-width: 31px;
+      flex: 0 0 40px;
       text-align: right;
     }
     .watch-button {
@@ -333,8 +316,7 @@ import { AcquisitionSheet } from './acquisition-sheet';
     .acquire-button {
       min-width: 44px;
       min-height: 44px;
-      border: 1px solid var(--positive);
-      border-radius: 8px;
+      border: 0;
       color: var(--positive);
       background: none;
       font-weight: 600;
@@ -384,6 +366,21 @@ import { AcquisitionSheet } from './acquisition-sheet';
       color: var(--muted);
       opacity: 0.5;
     }
+    .list-caption {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 40px 44px 44px;
+      gap: 4px;
+      color: var(--muted);
+      font-size: 11px;
+      min-height: 26px;
+      align-items: center;
+    }
+    .list-caption > span:nth-child(2) {
+      text-align: right;
+    }
+    .action-spacer {
+      flex: 0 0 44px;
+    }
   `,
 })
 export class PlayersHub {
@@ -405,9 +402,7 @@ export class PlayersHub {
   readonly message = signal('');
   private request?: AbortController;
   readonly tabs = computed(() =>
-    this.source() === 'league'
-      ? ['Available', 'All', 'Free agents', 'Waivers', 'Watchlist', 'Drafts']
-      : ['All', 'Watchlist'],
+    this.source() === 'league' ? ['Available', 'Watchlist', 'Drafts'] : ['All', 'Watchlist'],
   );
   readonly catalog = computed<HubPlayer[]>(() =>
     this.source() === 'league'
@@ -447,7 +442,19 @@ export class PlayersHub {
   );
   constructor() {
     inject(DestroyRef).onDestroy(() => this.request?.abort());
-    if (this.source() === 'directory') void this.loadDirectory();
+    this.route.queryParamMap.pipe(takeUntilDestroyed()).subscribe((params) => {
+      const source = params.get('source') === 'directory' ? 'directory' : 'league';
+      const changed = this.source() !== source;
+      this.source.set(source);
+      this.selected.set(this.initialTab());
+      if (changed) {
+        this.query.set('');
+        this.position.set('All positions');
+        this.sort.set(source === 'directory' ? 'Name' : 'Projection');
+        this.message.set('');
+      }
+      if (source === 'directory' && !this.directory() && !this.loading()) void this.loadDirectory();
+    });
   }
   private initialTab(): string {
     const tab = this.route.snapshot.queryParamMap.get('tab');
@@ -458,18 +465,10 @@ export class PlayersHub {
       ? tab
       : 'Available';
   }
-  changeSource(mode: string) {
-    this.source.set(mode);
-    this.selected.set(mode === 'directory' ? 'All' : 'Available');
-    this.query.set('');
-    this.position.set('All positions');
-    this.sort.set(mode === 'directory' ? 'Name' : 'Projection');
-    this.message.set('');
-    void this.router.navigate([], {
-      queryParams: { source: mode, tab: this.selected() },
-      replaceUrl: true,
-    });
-    if (mode === 'directory') void this.loadDirectory();
+  isSelectedTab(tab: string): boolean {
+    return tab === 'Available'
+      ? !['Watchlist', 'Drafts'].includes(this.selected())
+      : this.selected() === tab;
   }
   chooseTab(tab: string) {
     this.selected.set(tab);
@@ -500,6 +499,9 @@ export class PlayersHub {
   }
   search(event: Event) {
     this.query.set((event.target as HTMLInputElement).value);
+  }
+  filterAvailability(event: Event) {
+    this.chooseTab((event.target as HTMLSelectElement).value);
   }
   filterPosition(event: Event) {
     this.position.set((event.target as HTMLSelectElement).value);

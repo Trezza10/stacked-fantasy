@@ -2,7 +2,7 @@
 
 Run `./scripts/dev-start.ps1`. Aspire migrates and starts Player Directory on loopback port 5102, then the existing gateway (5100) and Angular (4200). PostgreSQL data persists in the existing local cluster, with a separate `stacked_players` database/role. `dev-stop.ps1` preserves both service databases. The existing `dev-reset.ps1` resets League only; it does not erase Directory data.
 
-Open Players → Directory, or the private [phone directory](https://desktop-j3ig6cf.tail6b4280.ts.net/players?source=directory) while connected to Tailscale. Settings → Inspect player directory (`/developer/players`) retains date/universe inspection. Names are fictional development fixtures, served from PostgreSQL through the BFF, not an NFL dataset. The separate League preview source is a presentation fixture; see `docs/COMPACT_UI_PREVIEW.md`.
+Open Settings → Inspect player directory (`/developer/players`) for date/universe inspection, or use the existing private [phone directory](https://desktop-j3ig6cf.tail6b4280.ts.net/players?source=directory) deep link while connected to Tailscale. The normal Players tab opens the league presentation fixture without a technical source switch. Directory names are fictional development fixtures served from PostgreSQL through the BFF, not an NFL dataset; see `docs/COMPACT_UI_PREVIEW.md`.
 
 ## Contracts
 
