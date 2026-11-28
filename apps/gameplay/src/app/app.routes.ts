@@ -15,6 +15,10 @@ export const routes: Routes = [
     loadComponent: () => import('./preview/matchup-view').then((m) => m.MatchupView),
   },
   { path: 'cards', loadComponent: () => import('./preview/cards-view').then((m) => m.CardsView) },
+  {
+    path: 'players',
+    loadComponent: () => import('./players/directory-view').then((m) => m.DirectoryView),
+  },
   ...[
     { path: 'standings', title: 'Standings' },
     { path: 'waivers', title: 'Waiver Wire' },

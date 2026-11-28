@@ -1,6 +1,63 @@
 {
   "components": {
     "schemas": {
+      "DirectoryPlayer": {
+        "properties": {
+          "effectiveFrom": {
+            "format": "date",
+            "type": "string"
+          },
+          "effectiveUntil": {
+            "format": "date",
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "position": {
+            "type": "string"
+          },
+          "team": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "team",
+          "position",
+          "effectiveFrom",
+          "effectiveUntil"
+        ],
+        "type": "object"
+      },
+      "DirectoryUniverse": {
+        "properties": {
+          "id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "sourceKind": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "sourceKind"
+        ],
+        "type": "object"
+      },
       "GatewayStatus": {
         "properties": {
           "application": {
@@ -53,6 +110,72 @@
         ],
         "type": "object"
       },
+      "PlayerDirectoryScreen": {
+        "properties": {
+          "contractVersion": {
+            "format": "int32",
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ]
+          },
+          "selection": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/PlayerDirectorySnapshot"
+              }
+            ]
+          },
+          "universes": {
+            "items": {
+              "$ref": "#/components/schemas/DirectoryUniverse"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "contractVersion",
+          "universes",
+          "selection"
+        ],
+        "type": "object"
+      },
+      "PlayerDirectorySnapshot": {
+        "properties": {
+          "asOf": {
+            "format": "date",
+            "type": "string"
+          },
+          "contractVersion": {
+            "format": "int32",
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ]
+          },
+          "players": {
+            "items": {
+              "$ref": "#/components/schemas/DirectoryPlayer"
+            },
+            "type": "array"
+          },
+          "universe": {
+            "$ref": "#/components/schemas/DirectoryUniverse"
+          }
+        },
+        "required": [
+          "contractVersion",
+          "universe",
+          "asOf",
+          "players"
+        ],
+        "type": "object"
+      },
       "ProblemDetails": {
         "properties": {
           "detail": {
@@ -99,6 +222,74 @@
   },
   "openapi": "3.1.1",
   "paths": {
+    "/api/ui/players": {
+      "get": {
+        "operationId": "GetPlayerDirectory",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "universeId",
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "asOf",
+            "schema": {
+              "format": "date",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlayerDirectoryScreen"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "400": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "404": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "503": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        },
+        "tags": [
+          "Stacked.UI.Gateway"
+        ]
+      }
+    },
     "/api/ui/status": {
       "get": {
         "operationId": "GetGatewayStatus",
