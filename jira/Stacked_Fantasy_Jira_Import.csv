@@ -1,0 +1,1145 @@
+﻿Work item ID,Work type,Parent,Summary,Description,Labels,Priority
+1,Epic,,Platform Foundation,"Reproducible distributed development, contracts, data ownership and observability.
+Source: Stacked Fantasy Complete Spec.",epic-plat,Medium
+2,Epic,,Stadium Design System,"Portrait Angular Material experience, consistent light/dark tokens and reusable components.
+Source: Stacked Fantasy Complete Spec.",epic-ux,Medium
+3,Epic,,Identity & Leagues,"Secure accounts, invitations and versioned mode configuration.
+Source: Stacked Fantasy Complete Spec.",epic-league,Medium
+4,Epic,,Football Data,"Authorized datasets, athlete identity, normalized football events and statistics.
+Source: Stacked Fantasy Complete Spec.",epic-data,Medium
+5,Epic,,Simulation Engine,"Independent football universes, scheduling and replay/synthetic sources.
+Source: Stacked Fantasy Complete Spec.",epic-sim,Medium
+6,Epic,,Roster Management,"Roster assets, lineups, acquisition and transactions.
+Source: Stacked Fantasy Complete Spec.",epic-roster,Medium
+7,Epic,,Competition Engine,"Authoritative scoring, formats, outcomes and event ordering.
+Source: Stacked Fantasy Complete Spec.",epic-comp,Medium
+8,Epic,,Card System,"Versioned inventory, temporary effects and positive permanent progression.
+Source: Stacked Fantasy Complete Spec.",epic-card,Medium
+9,Epic,,Live Experience,"BFF screen contracts, real-time delivery and fantasy screens.
+Source: Stacked Fantasy Complete Spec.",epic-live,Medium
+10,Epic,,Art Studio,"Reusable vector-like athlete artwork and card composition.
+Source: Stacked Fantasy Complete Spec.",epic-art,Medium
+11,Epic,,League Experiences,"New formats and compatible rule compositions without core rewrites.
+Source: Stacked Fantasy Complete Spec.",epic-modes,Medium
+12,Epic,,Quality & Deployment,"Playtests, security, operational readiness and release gates.
+Source: Stacked Fantasy Complete Spec.",epic-qa,Medium
+91,Epic,,Developer Experience & Automation,"Private remote preview, development automation, mobile testing, release workflow and native test delivery.",epic-dx,Medium
+13,Task,1,[STK-B001] Audit repository and record architecture decisions,"Backlog reference: STK-B001
+Release: M0
+Depends on: None
+
+Scope
+Inspect existing implementation, dependencies and reusable assets; document boundaries, combined gateway/BFF, Angular web/PWA and proposed Capacitor path before scaffolding.
+
+Acceptance criteria
+- Inventory identifies reusable code and gaps
+- ADRs specify service ownership, gateway vs BFF responsibilities, Angular/.NET and mode independence
+- No existing functionality removed without approval
+
+Definition of done: applicable tests pass, contracts/docs updated, no unrelated changes; report deviations and blockers.",m0,High
+14,Task,1,[STK-B002] Create distributed development workspace,"Backlog reference: STK-B002
+Release: M0
+Depends on: STK-B001
+
+Scope
+Set up monorepo, pinned supported toolchains, Angular workspace, ASP.NET Core BFF and initial independently runnable service with Aspire or Compose.
+
+Acceptance criteria
+- Clean clone starts documented environment
+- health checks and service discovery work
+- no React Native dependencies
+
+Definition of done: applicable tests pass, contracts/docs updated, no unrelated changes; report deviations and blockers.",m0,High
+15,Task,1,[STK-B003] Provision service-owned PostgreSQL stores,"Backlog reference: STK-B003
+Release: M0
+Depends on: STK-B002
+
+Scope
+Create separate logical databases and credentials for initial services; add migration workflow and seed strategy.
+
+Acceptance criteria
+- Each service migrates its own store
+- credentials cannot access other service stores
+- local reset is documented and repeatable
+
+Definition of done: applicable tests pass, contracts/docs updated, no unrelated changes; report deviations and blockers.",m0,High
+16,Task,1,[STK-B004] Establish CI and contract test conventions,"Backlog reference: STK-B004
+Release: M0
+Depends on: STK-B002
+
+Scope
+Add GitHub Actions (or existing equivalent) build, lint, unit and integration tests with generated OpenAPI client; document feature branch and PR workflow.
+
+Acceptance criteria
+- CI fails on broken build or contract
+- Frontend client generation is reproducible
+- No shared domain-model library required; no automatic production deployment
+
+Definition of done: applicable tests pass, contracts/docs updated, no unrelated changes; report deviations and blockers.",m0,High
+17,Story,2,[STK-B005] Implement Stadium theme tokens,"Backlog reference: STK-B005
+Release: M0
+Depends on: STK-B002
+
+Scope
+Define Material custom themes, SCSS tokens, Inter/Barlow-style typography, semantic colors and system/user theme preference.
+
+Acceptance criteria
+- Day and Night palettes match design spec
+- theme persists on reload
+- contrast checks pass for primary text and controls
+
+Definition of done: applicable tests pass, contracts/docs updated, no unrelated changes; report deviations and blockers.",m0,High
+18,Story,2,[STK-B006] Build portrait navigation and application shell,"Backlog reference: STK-B006
+Release: M0
+Depends on: STK-B005
+
+Scope
+Build responsive league/roster/matchup/cards tabs with route placeholders and safe-area handling.
+
+Acceptance criteria
+- 360–430 CSS px has no horizontal page overflow
+- navigation supports keyboard and touch
+- theme applies to all routes
+
+Definition of done: applicable tests pass, contracts/docs updated, no unrelated changes; report deviations and blockers.",m0,High
+19,Task,1,[STK-B007] Implement combined API Gateway and first BFF vertical slice,"Backlog reference: STK-B007
+Release: M0
+Depends on: STK-B003, STK-B004, STK-B006
+
+Scope
+One ASP.NET Core deployment with separate YARP routing/policy and Consumer/Admin BFF feature modules. Expose screen-oriented demo endpoint aggregating initial service data with typed Angular client.
+
+Acceptance criteria
+- Angular displays actual service response; compose multiple sources when available
+- Explicit proxy routes only; authentication/authorization policy and downstream failure handling verified
+- BFF does not access domain DB or execute gameplay; admin routes protected
+
+Definition of done: applicable tests pass, contracts/docs updated, no unrelated changes; report deviations and blockers.",m0,High
+92,Task,91,[STK-B079] Implement one-command startup and safe development scripts,"Backlog reference: STK-B079
+Release: M0
+Depends on: STK-B002, STK-B003
+
+Scope
+Create dev-start/stop/status/reset/test scripts with documented health, controlled backend restart and Angular reload; add seed/replay helpers as their services become available.
+
+Acceptance criteria
+- Clean clone starts required slice with one command
+- Stop/restart preserves data; reset requires dev-only confirmation
+- Scripts return actionable errors and do not provision unused infrastructure
+
+Definition of done: applicable tests pass, contracts/docs updated, no unrelated changes; report deviations and blockers.",m0,High
+93,Task,91,[STK-B080] Enable private phone preview and same-origin proxy,"Backlog reference: STK-B080
+Release: M0
+Depends on: STK-B007, STK-B079
+
+Scope
+Document Codex remote pairing/fallback and configure Angular API/SignalR proxy, exact preview host and private Tailscale HTTPS.
+
+Acceptance criteria
+- Authorized iPhone on cellular reaches preview and real API; if owner setup unavailable mark pending
+- No public internal service exposure; no global hostname bypass
+- Proxy supports WebSockets; frontend reload works and dev service worker is disabled
+
+Definition of done: applicable tests pass, contracts/docs updated, no unrelated changes; report deviations and blockers.",m0,High
+94,Task,91,[STK-B081] Establish mobile Playwright smoke and screenshot harness,"Backlog reference: STK-B081
+Release: M0
+Depends on: STK-B004, STK-B006
+
+Scope
+Add portrait viewport tests for shell, routing, Day/Night theme, accessibility and screenshots; extend in gameplay stories.
+
+Acceptance criteria
+- 360–430 CSS px smoke tests pass with no page overflow
+- Both themes captured as CI artifacts
+- Physical-device test limits documented; harness supports independent contexts
+
+Definition of done: applicable tests pass, contracts/docs updated, no unrelated changes; report deviations and blockers.",m0,High
+97,Task,91,[STK-B084] Establish Jira and coding-agent ticket workflow,"Backlog reference: STK-B084
+Release: M0
+Depends on: STK-B001
+
+Scope
+Document Kanban statuses, stable backlog references, PR linking and optional Atlassian integration; import only when owner approves.
+
+Acceptance criteria
+- Tickets map to actual keys when imported; dependency links checked
+- AGENTS.md requires one scoped ready ticket, test evidence and review
+- No duplicate import or automated status transitions without approval
+
+Definition of done: applicable tests pass, contracts/docs updated, no unrelated changes; report deviations and blockers.",m0,Medium
+20,Task,4,[STK-B008] Define player and football identity contracts,"Backlog reference: STK-B008
+Release: M1
+Depends on: STK-B001, STK-B003
+
+Scope
+Model stable player IDs, external mappings, effective-dated team/position and football universe identifiers.
+
+Acceptance criteria
+- Same athlete resolves across supported source records
+- historical roster membership is effective-dated
+- unknown mappings are reported
+
+Definition of done: applicable tests pass, contracts/docs updated, no unrelated changes; report deviations and blockers.",m1,High
+21,Task,4,[STK-B009] Import one historical NFL week,"Backlog reference: STK-B009
+Release: M1
+Depends on: STK-B008
+
+Scope
+Use nflverse offline importer and persist immutable source manifest, checksums, attribution and roster snapshots.
+
+Acceptance criteria
+- One full selected week imports repeatably
+- source and dataset versions recorded
+- invalid or unmapped records quarantined
+
+Definition of done: applicable tests pass, contracts/docs updated, no unrelated changes; report deviations and blockers.",m1,High
+22,Task,4,[STK-B010] Normalize play events and statistical deltas,"Backlog reference: STK-B010
+Release: M1
+Depends on: STK-B009
+
+Scope
+Map play-by-play to versioned football contracts including clocks, stat changes, game state and corrections.
+
+Acceptance criteria
+- Pass completion credits passer and receiver correctly
+- non-play/penalty records do not award invalid stats
+- fixtures cover duplicate and correction identities
+
+Definition of done: applicable tests pass, contracts/docs updated, no unrelated changes; report deviations and blockers.",m1,High
+23,Task,1,[STK-B011] Introduce durable Kafka and outbox/inbox,"Backlog reference: STK-B011
+Release: M1
+Depends on: STK-B003, STK-B004, STK-B010
+
+Scope
+Use one dev broker; define partition keys and transactional outbox, consumer dedup and retry/DLQ conventions.
+
+Acceptance criteria
+- Committed events survive service restart
+- duplicate delivery has no repeated state change
+- malformed message is inspectable without losing valid events
+
+Definition of done: applicable tests pass, contracts/docs updated, no unrelated changes; report deviations and blockers.",m1,High
+24,Task,4,[STK-B012] Persist game event ledger and football read models,"Backlog reference: STK-B012
+Release: M1
+Depends on: STK-B010, STK-B011
+
+Scope
+Game Data owns normalized event acceptance, per-game ordering and stats projections scoped to universe.
+
+Acceptance criteria
+- Repeated play IDs do not double count
+- corrections update projections
+- distinct universes with same historical game remain isolated
+
+Definition of done: applicable tests pass, contracts/docs updated, no unrelated changes; report deviations and blockers.",m1,High
+25,Task,5,[STK-B013] Create replay session and virtual clock,"Backlog reference: STK-B013
+Release: M1
+Depends on: STK-B009, STK-B012
+
+Scope
+Implement persisted session, source manifest, virtual clock, speed, state, cursor and scheduler lease.
+
+Acceptance criteria
+- Start/pause/resume controls work
+- restart resumes safely without duplicate release
+- no fantasy data dependencies
+
+Definition of done: applicable tests pass, contracts/docs updated, no unrelated changes; report deviations and blockers.",m1,High
+26,Task,5,[STK-B014] Schedule concurrent historical games,"Backlog reference: STK-B014
+Release: M1
+Depends on: STK-B013
+
+Scope
+Merge per-game event queues using stable order and documented elapsed-time approximation; publish only due events.
+
+Acceptance criteria
+- Multiple games progress independently
+- deterministic ordering on repeated replay
+- future event payloads not exposed to managers
+
+Definition of done: applicable tests pass, contracts/docs updated, no unrelated changes; report deviations and blockers.",m1,High
+27,Task,5,[STK-B015] Build commissioner replay monitor,"Backlog reference: STK-B015
+Release: M1
+Depends on: STK-B006, STK-B014
+
+Scope
+Protected admin view for session creation, start/pause/resume, speed and game progress; use real API.
+
+Acceptance criteria
+- Controls affect server clock
+- monitor shows per-game state and errors
+- unauthorized callers denied
+
+Definition of done: applicable tests pass, contracts/docs updated, no unrelated changes; report deviations and blockers.",m1,High
+28,Task,4,[STK-B016] Verify replay stats against historical references,"Backlog reference: STK-B016
+Release: M1
+Depends on: STK-B012, STK-B014
+
+Scope
+Compare complete supported offensive player totals to independent historical box-score/reference data; log exclusions.
+
+Acceptance criteria
+- Automated representative and week-level checks pass or explicitly report unsupported stats
+- no silent mismatches
+- replay input hash reproducible
+
+Definition of done: applicable tests pass, contracts/docs updated, no unrelated changes; report deviations and blockers.",m1,High
+29,Story,3,[STK-B017] Implement secure prototype identity,"Backlog reference: STK-B017
+Release: M2
+Depends on: STK-B002, STK-B003
+
+Scope
+Choose OIDC or secure prototype identities with BFF session, role claims and logout.
+
+Acceptance criteria
+- Two users get independent sessions
+- protected endpoints reject anonymous requests
+- user identity cannot be supplied by client as authority
+
+Definition of done: applicable tests pass, contracts/docs updated, no unrelated changes; report deviations and blockers.",m2,High
+30,Story,3,[STK-B018] Create and join private leagues,"Backlog reference: STK-B018
+Release: M2
+Depends on: STK-B017
+
+Scope
+League service owns membership, commissioner role and expiring/revocable invite code; expose join/create UI.
+
+Acceptance criteria
+- Second manager joins with valid code
+- unauthorized league access fails
+- invite reuse and member duplication rules tested
+
+Definition of done: applicable tests pass, contracts/docs updated, no unrelated changes; report deviations and blockers.",m2,High
+31,Story,3,[STK-B019] Implement immutable mode definitions and universe binding,"Backlog reference: STK-B019
+Release: M2
+Depends on: STK-B018, STK-B008
+
+Scope
+Separate format, capabilities, rules and source instance; validate and pin versioned definitions.
+
+Acceptance criteria
+- Stacked and Classic share football universe contract
+- incompatible capabilities rejected
+- existing league version unaffected by catalog changes
+
+Definition of done: applicable tests pass, contracts/docs updated, no unrelated changes; report deviations and blockers.",m2,High
+32,Story,6,[STK-B020] Seed fantasy teams and roster assets,"Backlog reference: STK-B020
+Release: M2
+Depends on: STK-B018, STK-B008, STK-B019
+
+Scope
+Roster owns teams and assets; use fixture allocation for first playtest with exclusive policy only where required.
+
+Acceptance criteria
+- 2–8 teams seeded reproducibly
+- same athlete may appear in other leagues
+- nonexclusive ownership not blocked by global constraint
+
+Definition of done: applicable tests pass, contracts/docs updated, no unrelated changes; report deviations and blockers.",m2,High
+33,Story,6,[STK-B021] Submit lineups and establish lock protocol,"Backlog reference: STK-B021
+Release: M2
+Depends on: STK-B020, STK-B012
+
+Scope
+Implement position eligibility, accepted lineup snapshots, explicit kickoff locks and command ordering with Competition.
+
+Acceptance criteria
+- Illegal lineup rejected
+- simultaneous kickoff/lineup race tested
+- competition sees accepted immutable snapshot
+
+Definition of done: applicable tests pass, contracts/docs updated, no unrelated changes; report deviations and blockers.",m2,High
+34,Task,7,"[STK-B022] Create competition participants, rounds and contests","Backlog reference: STK-B022
+Release: M2
+Depends on: STK-B019, STK-B020
+
+Scope
+Model competition/round/entry/optional contest; implement head-to-head planning and lifecycle.
+
+Acceptance criteria
+- Round generates pairings for supported even team count
+- round has explicit state transitions
+- core scoring schema requires no opponent ID
+
+Definition of done: applicable tests pass, contracts/docs updated, no unrelated changes; report deviations and blockers.",m2,High
+35,Task,7,[STK-B023] Implement base PPR scoring and contribution ledger,"Backlog reference: STK-B023
+Release: M2
+Depends on: STK-B012, STK-B021, STK-B022
+
+Scope
+Use typed scoring policy and decimal arithmetic for offensive stats; persist event-level contributions.
+
+Acceptance criteria
+- Expected fixture scores match hand-calculated reference
+- negative plays and duplicates correct
+- only eligible accepted starters count
+
+Definition of done: applicable tests pass, contracts/docs updated, no unrelated changes; report deviations and blockers.",m2,High
+36,Task,7,[STK-B024] Order football events and competitive commands,"Backlog reference: STK-B024
+Release: M2
+Depends on: STK-B011, STK-B021, STK-B023
+
+Scope
+Define and implement per-competition sequencing/watermark, idempotency keys, outbox and restart/retry handling.
+
+Acceptance criteria
+- Card/lineup timing policy cannot be bypassed by delayed delivery
+- duplicate command/event cannot affect score twice
+- deterministic restart test passes
+
+Definition of done: applicable tests pass, contracts/docs updated, no unrelated changes; report deviations and blockers.",m2,High
+37,Story,9,[STK-B025] Deliver authoritative scores through SignalR,"Backlog reference: STK-B025
+Release: M2
+Depends on: STK-B007, STK-B017, STK-B023, STK-B024
+
+Scope
+Gateway realtime module exposes authorized snapshot and revisioned updates; client reconnect retrieves snapshot and missing changes via same-origin proxy.
+
+Acceptance criteria
+- Two sessions receive same totals
+- Reconnect recovers after missed event; proxy supports websocket traffic
+- Cross-league subscription denied
+
+Definition of done: applicable tests pass, contracts/docs updated, no unrelated changes; report deviations and blockers.",m2,High
+38,Story,9,[STK-B026] Implement League home and roster screens,"Backlog reference: STK-B026
+Release: M2
+Depends on: STK-B006, STK-B018, STK-B020, STK-B021, STK-B025
+
+Scope
+Compose BFF screen models for league home and roster; connect lineup actions to actual service APIs.
+
+Acceptance criteria
+- Actual team/lineup and score values shown
+- valid edit persists and lock reason shown
+- empty/loading/error states usable in both themes
+
+Definition of done: applicable tests pass, contracts/docs updated, no unrelated changes; report deviations and blockers.",m2,High
+39,Story,9,[STK-B027] Implement live matchup screen,"Backlog reference: STK-B027
+Release: M2
+Depends on: STK-B025, STK-B026
+
+Scope
+Show matchup participants, base points, score breakdown, projections only where supported and per-player status.
+
+Acceptance criteria
+- Both phones show same authoritative score and revision
+- final status distinguishable
+- no client-side competitive scoring
+
+Definition of done: applicable tests pass, contracts/docs updated, no unrelated changes; report deviations and blockers.",m2,High
+40,Task,7,[STK-B028] Resolve round and calculate standings,"Backlog reference: STK-B028
+Release: M2
+Depends on: STK-B022, STK-B023, STK-B024
+
+Scope
+Implement head-to-head outcome, tie policy, round completion and cumulative standings projection.
+
+Acceptance criteria
+- Finalization is idempotent
+- tie policy explicit
+- standings derive from authoritative outcomes
+
+Definition of done: applicable tests pass, contracts/docs updated, no unrelated changes; report deviations and blockers.",m2,High
+41,Story,11,[STK-B029] Prove Classic and Total Points architecture,"Backlog reference: STK-B029
+Release: M2
+Depends on: STK-B019, STK-B022, STK-B023, STK-B028
+
+Scope
+Implement minimal no-card Classic and unpaired total-points strategies as architecture smoke tests.
+
+Acceptance criteria
+- Same replay and base scoring reused
+- total-points mode has no mandatory matchup
+- Classic does not require card inventory
+
+Definition of done: applicable tests pass, contracts/docs updated, no unrelated changes; report deviations and blockers.",m2,High
+42,Task,12,[STK-B030] Validate two-device fantasy vertical slice,"Backlog reference: STK-B030
+Release: M2
+Depends on: STK-B015, STK-B016, STK-B027, STK-B028, STK-B029, STK-B081
+
+Scope
+Run two authenticated browser sessions with seeded rosters through one historical week; validate on separate physical phones if available.
+
+Acceptance criteria
+- Same final totals on both devices
+- Duplicate/restart/reconnect cases covered by repeatable Playwright tests
+- No fake scores or future spoilers; unavailable physical-device tests marked pending
+
+Definition of done: applicable tests pass, contracts/docs updated, no unrelated changes; report deviations and blockers.",m2,High
+95,Task,91,[STK-B082] Add installable Angular PWA and update behavior,"Backlog reference: STK-B082
+Release: M2
+Depends on: STK-B080, STK-B006
+
+Scope
+Add manifest, icons, standalone/safe-area layout and built-environment update policy; retain normal browser access.
+
+Acceptance criteria
+- Safari home-screen and Android install behavior tested or marked pending
+- No service worker caching in daily development; authenticated API responses not cached
+- Offline state and update prompt do not imply successful gameplay commands
+
+Definition of done: applicable tests pass, contracts/docs updated, no unrelated changes; report deviations and blockers.",m2,Medium
+43,Story,8,[STK-B031] Define versioned card catalog and seed manifest,"Backlog reference: STK-B031
+Release: M3
+Depends on: STK-B019, STK-B023
+
+Scope
+Create typed definition schemas, target/timing/duration/effect versions; seed catalog entries for the 12 MVP cards from spec.
+
+Acceptance criteria
+- All 12 definitions validate
+- unknown handler or permanent negative definition rejected
+- definition versions immutable
+
+Definition of done: applicable tests pass, contracts/docs updated, no unrelated changes; report deviations and blockers.",m3,High
+44,Story,8,[STK-B032] Implement scoped card inventory and grants,"Backlog reference: STK-B032
+Release: M3
+Depends on: STK-B031, STK-B022
+
+Scope
+Competition owns inventory, grant audit and version-pinned instances; seed equal prototype grants.
+
+Acceptance criteria
+- Managers only see own hand
+- duplicate grant idempotent
+- hand and play limits configurable and tested
+
+Definition of done: applicable tests pass, contracts/docs updated, no unrelated changes; report deviations and blockers.",m3,High
+45,Story,8,[STK-B033] Implement eligibility and atomic play command,"Backlog reference: STK-B033
+Release: M3
+Depends on: STK-B024, STK-B031, STK-B032
+
+Scope
+Evaluate ownership, allowed relationships, slot, timing and rules; atomically consume card/create effect/outbox; expose eligible targets.
+
+Acceptance criteria
+- Invalid target consumes nothing
+- concurrent double-play succeeds at most once
+- in-flight play ordering follows published cutoff policy
+
+Definition of done: applicable tests pass, contracts/docs updated, no unrelated changes; report deviations and blockers.",m3,High
+46,Story,8,[STK-B034] Implement Hot Hand and Lockdown,"Backlog reference: STK-B034
+Release: M3
+Depends on: STK-B033, STK-B023
+
+Scope
+Percentage effects apply only to eligible future positive base contributions with additive caps; negative base unaffected.
+
+Acceptance criteria
+- Hot Hand +25% max +6 and Lockdown −25% max −5 in proposed MVP rules
+- preactivation points unchanged
+- cap and negative-event tests pass
+
+Definition of done: applicable tests pass, contracts/docs updated, no unrelated changes; report deviations and blockers.",m3,High
+47,Story,8,[STK-B035] Implement event-based boost and sabotage handlers,"Backlog reference: STK-B035
+Release: M3
+Depends on: STK-B034
+
+Scope
+Support Red Zone Reaper, Target Boost, Ground Game and Butterfingers with versioned stat-specific processors.
+
+Acceptance criteria
+- Per-event effects and caps match catalog
+- fumble-lost only penalized when eligible
+- repeat event produces no extra effect
+
+Definition of done: applicable tests pass, contracts/docs updated, no unrelated changes; report deviations and blockers.",m3,High
+48,Story,8,[STK-B036] Implement Shield and Recovery,"Backlog reference: STK-B036
+Release: M3
+Depends on: STK-B033, STK-B034
+
+Scope
+Shield preemptively blocks one eligible sabotage; Recovery stops future losses from active sabotage.
+
+Acceptance criteria
+- Blocked sabotage and consumption policy tested
+- recovery never retroactively erases points
+- no permanent negative effect persists
+
+Definition of done: applicable tests pass, contracts/docs updated, no unrelated changes; report deviations and blockers.",m3,High
+49,Story,8,[STK-B037] Implement permanent positive player upgrades,"Backlog reference: STK-B037
+Release: M3
+Depends on: STK-B033, STK-B035
+
+Scope
+Attach Workhorse, TD Specialist and Route Technician to roster assets; configurable ability slots and assignment timing.
+
+Acceptance criteria
+- Threshold bonus once per round
+- upgrades survive round transition
+- permanent sabotage rejected
+- transfer/reset policy explicit
+
+Definition of done: applicable tests pass, contracts/docs updated, no unrelated changes; report deviations and blockers.",m3,High
+50,Story,8,[STK-B038] Implement High Roller and round-end expiry,"Backlog reference: STK-B038
+Release: M3
+Depends on: STK-B033, STK-B037, STK-B028
+
+Scope
+Implement pregame round-total wildcard, configured wager conditions, temporary expiry and grant lifecycle.
+
+Acceptance criteria
+- High Roller resolves once using pinned rule
+- expired weekly effects disappear next round
+- permanent positive upgrades remain
+
+Definition of done: applicable tests pass, contracts/docs updated, no unrelated changes; report deviations and blockers.",m3,High
+51,Task,7,[STK-B039] Rebuild contributions for stat corrections,"Backlog reference: STK-B039
+Release: M3
+Depends on: STK-B024, STK-B034, STK-B035, STK-B036, STK-B037, STK-B038
+
+Scope
+Apply correction revisions to base and effect ledger, recompute caps and threshold usage deterministically.
+
+Acceptance criteria
+- Removing a TD reverses applicable base/bonus
+- corrected cap frees available amount
+- historical activation ordering preserved
+
+Definition of done: applicable tests pass, contracts/docs updated, no unrelated changes; report deviations and blockers.",m3,High
+52,Story,2,[STK-B040] Build reusable illustrated card components,"Backlog reference: STK-B040
+Release: M3
+Depends on: STK-B005, STK-B031
+
+Scope
+Use consistent vector-like static fixture artwork, 5:7-ish aspect ratio, category tokens, clean typography and accessible thumbnail.
+
+Acceptance criteria
+- Cards render at shelf/thumbnail sizes
+- same artwork in both themes
+- labels and effect information legible without color alone
+
+Definition of done: applicable tests pass, contracts/docs updated, no unrelated changes; report deviations and blockers.",m3,High
+53,Story,9,[STK-B041] Implement real card shelf and filters,"Backlog reference: STK-B041
+Release: M3
+Depends on: STK-B040, STK-B032, STK-B026
+
+Scope
+Portrait snap carousel with neighboring card peeks, Available/Active/History and category filters via BFF.
+
+Acceptance criteria
+- Swipe and keyboard navigation work
+- selected card details accurate
+- inventory updates after server actions
+
+Definition of done: applicable tests pass, contracts/docs updated, no unrelated changes; report deviations and blockers.",m3,High
+54,Story,9,[STK-B042] Implement target selection and confirm flow,"Backlog reference: STK-B042
+Release: M3
+Depends on: STK-B041, STK-B033
+
+Scope
+Tap card to open Material bottom sheet with eligible players/reasons; choose, preview and confirm play.
+
+Acceptance criteria
+- Self vs rival targets supplied by server
+- invalid/stale targets handled
+- confirmation invokes idempotent command and refreshes state
+
+Definition of done: applicable tests pass, contracts/docs updated, no unrelated changes; report deviations and blockers.",m3,High
+55,Story,9,[STK-B043] Implement player stack and reverse card flow,"Backlog reference: STK-B043
+Release: M3
+Depends on: STK-B042, STK-B037, STK-B025
+
+Scope
+Player profile shows base artwork and attached upgrade/weekly effect layers, score breakdown and compatible Apply Card route.
+
+Acceptance criteria
+- Active and permanent effects distinguishable
+- reverse flow uses same target rules
+- expiry and live scoring update visual stack
+
+Definition of done: applicable tests pass, contracts/docs updated, no unrelated changes; report deviations and blockers.",m3,High
+56,Task,12,[STK-B044] Validate complete Stacked gameplay slice,"Backlog reference: STK-B044
+Release: M3
+Depends on: STK-B039, STK-B043, STK-B030, STK-B081
+
+Scope
+Run representative two-manager games with all 12 MVP cards and race/correction cases, capture mobile Day/Night evidence.
+
+Acceptance criteria
+- Each MVP card has positive/negative/boundary tests
+- No permanent sabotage
+- Both clients converge on inventory and scores; real-phone gestures verified or explicitly pending
+
+Definition of done: applicable tests pass, contracts/docs updated, no unrelated changes; report deviations and blockers.",m3,High
+57,Task,5,[STK-B045] Implement multi-round accelerated replay,"Backlog reference: STK-B045
+Release: M4
+Depends on: STK-B014, STK-B028, STK-B038
+
+Scope
+Run historical rounds sequentially with readiness, round transitions and adjustable schedule; preserve progression.
+
+Acceptance criteria
+- At least three rounds complete
+- weekly effects expire while upgrades persist
+- pause/restart safe
+
+Definition of done: applicable tests pass, contracts/docs updated, no unrelated changes; report deviations and blockers.",m4,Medium
+58,Story,9,[STK-B046] Implement standings and league activity views,"Backlog reference: STK-B046
+Release: M4
+Depends on: STK-B028, STK-B043
+
+Scope
+BFF aggregates real rankings, score/card activity and event timestamps; use Stadium reference screens.
+
+Acceptance criteria
+- Standings consistent with final results
+- activity visible only to authorized users
+- no spoilers or private inventory leaked
+
+Definition of done: applicable tests pass, contracts/docs updated, no unrelated changes; report deviations and blockers.",m4,Medium
+59,Task,5,[STK-B047] Implement scenario sandbox event injection,"Backlog reference: STK-B047
+Release: M4
+Depends on: STK-B013, STK-B012, STK-B024
+
+Scope
+Protected sandbox universe emits validated synthetic TD, turnover, correction and injury/status fixtures via normalized contract.
+
+Acceptance criteria
+- Cannot inject into live or historical official ledger
+- synthetic events clearly labeled
+- scorer consumes same contract
+
+Definition of done: applicable tests pass, contracts/docs updated, no unrelated changes; report deviations and blockers.",m4,Medium
+60,Task,12,[STK-B048] Deploy isolated stable HTTPS alpha environment,"Backlog reference: STK-B048
+Release: M4
+Depends on: STK-B017, STK-B044, STK-B045
+
+Scope
+Deploy responsive Angular web/BFF/services, configure isolated DBs/topics/secrets, invitation access, backups and health; owner approves target.
+
+Acceptance criteria
+- 4–8 invitees can join from external phones over HTTPS
+- No public internal databases/brokers/dashboard or unauthorized admin routes
+- Dev changes cannot affect alpha; restore and rollback procedure documented
+
+Definition of done: applicable tests pass, contracts/docs updated, no unrelated changes; report deviations and blockers.",m4,Medium
+61,Task,12,[STK-B049] Run friends alpha and record balance findings,"Backlog reference: STK-B049
+Release: M4
+Depends on: STK-B046, STK-B047, STK-B048, STK-B083
+
+Scope
+Conduct multi-device, multi-round playtest; record bugs, card impact, session duration and feedback.
+
+Acceptance criteria
+- At least one complete 4–8-manager session planned/executed with participants
+- results and follow-up defects recorded
+- if unavailable mark blocked, not passed
+
+Definition of done: applicable tests pass, contracts/docs updated, no unrelated changes; report deviations and blockers.",m4,Medium
+96,Task,91,[STK-B083] Automate approved playtest deployments and rollback,"Backlog reference: STK-B083
+Release: M4
+Depends on: STK-B004, STK-B048
+
+Scope
+Use GitHub CI to build tagged artifacts and deploy approved versions to the isolated playtest target; document migration safety.
+
+Acceptance criteria
+- Approval gates protect playtest and production
+- Health check and visible build version verify deployment
+- Rollback or recovery tested; no automatic deployment of feature branches
+
+Definition of done: applicable tests pass, contracts/docs updated, no unrelated changes; report deviations and blockers.",m4,Medium
+62,Task,10,[STK-B050] Build image ingestion and asset storage,"Backlog reference: STK-B050
+Release: M5
+Depends on: STK-B008, STK-B003
+
+Scope
+Authorized source upload, validation, private raw storage, provenance and reusable rendition metadata.
+
+Acceptance criteria
+- Unsupported files rejected
+- consent/license status captured
+- source hash prevents needless duplicate generation
+
+Definition of done: applicable tests pass, contracts/docs updated, no unrelated changes; report deviations and blockers.",m5,Medium
+63,Task,10,[STK-B051] Implement asynchronous stylization worker,"Backlog reference: STK-B051
+Release: M5
+Depends on: STK-B050, STK-B011
+
+Scope
+Provider adapter generates consistent vector-like athlete portraits with prompt/style version, retry/cache and cost limits.
+
+Acceptance criteria
+- Job status persists through restart
+- retries bounded and idempotent
+- approved sample set reviewed for likeness/style, no paid provider assumed
+
+Definition of done: applicable tests pass, contracts/docs updated, no unrelated changes; report deviations and blockers.",m5,Medium
+64,Task,10,[STK-B052] Build Angular Art Studio review UI,"Backlog reference: STK-B052
+Release: M5
+Depends on: STK-B051, STK-B006, STK-B017
+
+Scope
+Upload, batch job progress, preview, approve/reject/regenerate and choose approved rendition.
+
+Acceptance criteria
+- Only authorized reviewer publishes assets
+- rejected outputs remain private
+- audit history and fallback supported
+
+Definition of done: applicable tests pass, contracts/docs updated, no unrelated changes; report deviations and blockers.",m5,Medium
+65,Task,10,[STK-B053] Integrate programmatic card composition,"Backlog reference: STK-B053
+Release: M5
+Depends on: STK-B052, STK-B040, STK-B043
+
+Scope
+Compose player card using approved artwork, team palette, jersey, name, position and template version; no baked live scores.
+
+Acceptance criteria
+- New player uses template without manual design
+- fallback renders missing art
+- renderer used across profile/roster/card contexts
+
+Definition of done: applicable tests pass, contracts/docs updated, no unrelated changes; report deviations and blockers.",m5,Medium
+66,Story,6,[STK-B054] Implement multiplayer snake draft,"Backlog reference: STK-B054
+Release: M5
+Depends on: STK-B020, STK-B021, STK-B025
+
+Scope
+Draft state, pick order, timer and idempotent picks; replace seeded teams when enabled.
+
+Acceptance criteria
+- Concurrent picks cannot duplicate exclusive athlete
+- reconnect restores draft
+- draft completion creates valid roster assets
+
+Definition of done: applicable tests pass, contracts/docs updated, no unrelated changes; report deviations and blockers.",m5,Medium
+67,Story,6,[STK-B055] Implement waiver claims and processing,"Backlog reference: STK-B055
+Release: M5
+Depends on: STK-B021, STK-B028
+
+Scope
+Versioned waiver priority/FAAB policy selected by configuration; enforce lock and roster capacity.
+
+Acceptance criteria
+- Conflicting claims resolve deterministically
+- rejected claims do not alter roster
+- audit recorded
+
+Definition of done: applicable tests pass, contracts/docs updated, no unrelated changes; report deviations and blockers.",m5,Medium
+68,Story,6,[STK-B056] Implement trades and progression transfer,"Backlog reference: STK-B056
+Release: M5
+Depends on: STK-B021, STK-B037
+
+Scope
+Define explicit upgrade transfer/drop policy ADR; atomic/saga roster transaction and competition synchronization.
+
+Acceptance criteria
+- Trade rejected if lock/ownership invalid
+- accepted trade cannot duplicate assets/upgrades
+- compensation and retry tested
+
+Definition of done: applicable tests pass, contracts/docs updated, no unrelated changes; report deviations and blockers.",m5,Medium
+69,Story,9,"[STK-B057] Implement draft, waiver and trade screens","Backlog reference: STK-B057
+Release: M5
+Depends on: STK-B054, STK-B055, STK-B056, STK-B006
+
+Scope
+Stadium UI for pick selection, available players, claims and trade proposals using BFF.
+
+Acceptance criteria
+- Actions reflect server validation
+- loading/empty/locked states
+- phone and dark-mode accessibility verified
+
+Definition of done: applicable tests pass, contracts/docs updated, no unrelated changes; report deviations and blockers.",m5,Medium
+70,Task,5,[STK-B058] Add blind historical replay,"Backlog reference: STK-B058
+Release: M5
+Depends on: STK-B014, STK-B015
+
+Scope
+Conceal original dates/IDs and final outcomes from normal users; use private future-event store.
+
+Acceptance criteria
+- No future data in public API, websocket or asset URLs
+- commissioner access audited
+- limitation of recognizable games documented
+
+Definition of done: applicable tests pass, contracts/docs updated, no unrelated changes; report deviations and blockers.",m5,Medium
+71,Task,5,[STK-B059] Add randomized historical slate selection,"Backlog reference: STK-B059
+Release: M5
+Depends on: STK-B058, STK-B009
+
+Scope
+Select compatible historical games with seeded selection, effective rosters and consistent season context.
+
+Acceptance criteria
+- No duplicated team/player in round
+- incompatible slates rejected
+- same seed and manifest reproduce slate
+
+Definition of done: applicable tests pass, contracts/docs updated, no unrelated changes; report deviations and blockers.",m5,Medium
+72,Task,5,[STK-B060] Build seeded procedural football generator,"Backlog reference: STK-B060
+Release: M5
+Depends on: STK-B012, STK-B013, STK-B016
+
+Scope
+Generate legal game-state transitions, play outcomes and stat deltas using historical distributions; begin offensive scope.
+
+Acceptance criteria
+- Same seed yields same events
+- game clocks/down/score valid
+- statistical calibration report compares distributions, unsupported cases documented
+
+Definition of done: applicable tests pass, contracts/docs updated, no unrelated changes; report deviations and blockers.",m5,Medium
+73,Task,5,[STK-B061] Add automated manager and balance runner,"Backlog reference: STK-B061
+Release: M5
+Depends on: STK-B044, STK-B045, STK-B060
+
+Scope
+Execute deterministic batches of games with simple policies and export card impact, win rates and event logs.
+
+Acceptance criteria
+- Reproducible run IDs and seeds
+- reports distinguish simulated from human results
+- runs isolated from active leagues
+
+Definition of done: applicable tests pass, contracts/docs updated, no unrelated changes; report deviations and blockers.",m5,Medium
+74,Story,11,[STK-B062] Implement Showdown session preset,"Backlog reference: STK-B062
+Release: M5
+Depends on: STK-B045, STK-B029
+
+Scope
+Short on-demand rounds with compatible acquisition and scoring policies; reuse replay engine.
+
+Acceptance criteria
+- Single-session total-points or paired contest works
+- no mandatory season schedule
+- card expiry follows configured round
+
+Definition of done: applicable tests pass, contracts/docs updated, no unrelated changes; report deviations and blockers.",m5,Medium
+75,Story,11,[STK-B063] Implement Guillotine elimination format,"Backlog reference: STK-B063
+Release: M5
+Depends on: STK-B028, STK-B055, STK-B029
+
+Scope
+Rank participants, eliminate lowest according to tie policy and release roster through idempotent transaction.
+
+Acceptance criteria
+- Eliminated team cannot continue
+- roster release exactly once
+- replay and scoring services unchanged
+
+Definition of done: applicable tests pass, contracts/docs updated, no unrelated changes; report deviations and blockers.",m5,Medium
+76,Story,11,[STK-B064] Implement Battle Royale and multi-rival targeting,"Backlog reference: STK-B064
+Release: M5
+Depends on: STK-B029, STK-B033
+
+Scope
+Shared-field rankings and eligible rival policy; UI shows leaderboard rather than fixed opponent.
+
+Acceptance criteria
+- Any authorized rival target valid only by policy
+- no direct-opponent assumption
+- rankings resolve deterministic ties
+
+Definition of done: applicable tests pass, contracts/docs updated, no unrelated changes; report deviations and blockers.",m5,Medium
+77,Story,11,[STK-B065] Implement Dynasty and Keeper retention,"Backlog reference: STK-B065
+Release: M5
+Depends on: STK-B045, STK-B056
+
+Scope
+Multi-season rollover with retention and optional progression persistence policies.
+
+Acceptance criteria
+- Chosen roster assets carry forward
+- nonretained assets follow rules
+- no unintended permanent negative modifiers
+
+Definition of done: applicable tests pass, contracts/docs updated, no unrelated changes; report deviations and blockers.",m5,Medium
+78,Story,11,[STK-B066] Implement Salary Cap acquisition policy,"Backlog reference: STK-B066
+Release: M5
+Depends on: STK-B020, STK-B054
+
+Scope
+Budget and salary rules, optional nonexclusive ownership and lineup validation.
+
+Acceptance criteria
+- Budget overflow rejected atomically
+- shared athlete permitted in configured mode
+- exclusive mode still rejects duplicate assignment
+
+Definition of done: applicable tests pass, contracts/docs updated, no unrelated changes; report deviations and blockers.",m5,Medium
+79,Story,11,[STK-B067] Implement tournament bracket format,"Backlog reference: STK-B067
+Release: M5
+Depends on: STK-B028, STK-B029
+
+Scope
+Generate seeded bracket and advance winners across rounds; explicit bye/tie policies.
+
+Acceptance criteria
+- No duplicate advancement
+- bracket survives restart
+- fantasy scoring pipeline unchanged
+
+Definition of done: applicable tests pass, contracts/docs updated, no unrelated changes; report deviations and blockers.",m5,Medium
+80,Story,11,[STK-B068] Implement cooperative competition format,"Backlog reference: STK-B068
+Release: M5
+Depends on: STK-B029, STK-B033
+
+Scope
+Shared objective/group score and teammate support targeting; disable incompatible hostile cards.
+
+Acceptance criteria
+- Group totals derived from contributions
+- no opponent required
+- invalid sabotage blocked
+
+Definition of done: applicable tests pass, contracts/docs updated, no unrelated changes; report deviations and blockers.",m5,Medium
+81,Story,11,[STK-B069] Implement validated custom and Hardcore presets,"Backlog reference: STK-B069
+Release: M5
+Depends on: STK-B062, STK-B063, STK-B064, STK-B065, STK-B066, STK-B067, STK-B068
+
+Scope
+Expose supported combinations via typed policies and compatibility matrix; Hardcore uses config only.
+
+Acceptance criteria
+- Invalid combinations rejected with reason
+- active leagues stay pinned
+- no arbitrary user code execution
+
+Definition of done: applicable tests pass, contracts/docs updated, no unrelated changes; report deviations and blockers.",m5,Medium
+82,Story,9,[STK-B070] Add capability-driven navigation and format screens,"Backlog reference: STK-B070
+Release: M5
+Depends on: STK-B062, STK-B063, STK-B064, STK-B067, STK-B068, STK-B069
+
+Scope
+Render approved matchup/leaderboard/bracket/shared-objective components based on gateway capabilities.
+
+Acceptance criteria
+- Cards tab hidden when disabled
+- correct format view displayed
+- backend still enforces permissions
+
+Definition of done: applicable tests pass, contracts/docs updated, no unrelated changes; report deviations and blockers.",m5,Medium
+83,Story,8,[STK-B071] Expand non-MVP card catalog in small batches,"Backlog reference: STK-B071
+Release: M5
+Depends on: STK-B044, STK-B061
+
+Scope
+Select first post-MVP subset from 77 ideas; implement per-card tickets only after effect balance and data requirements agreed.
+
+Acceptance criteria
+- Each selected card has exact target/timing/cap/version and tests
+- no permanent sabotage
+- remaining concepts stay deferred
+
+Definition of done: applicable tests pass, contracts/docs updated, no unrelated changes; report deviations and blockers.",m5,Medium
+98,Task,91,[STK-B085] Add browser/native platform adapters,"Backlog reference: STK-B085
+Release: M5
+Depends on: STK-B043, STK-B082
+
+Scope
+Define Angular abstractions for haptics, notifications, deep links, storage and app lifecycle with web fallbacks; avoid native dependency in domain UI.
+
+Acceptance criteria
+- Browser still runs without Capacitor
+- Adapters have tests and explicit unsupported states
+- No insecure token persistence introduced
+
+Definition of done: applicable tests pass, contracts/docs updated, no unrelated changes; report deviations and blockers.",m5,Medium
+84,Task,4,[STK-B072] Integrate licensed live NFL provider,"Backlog reference: STK-B072
+Release: M6
+Depends on: STK-B016, STK-B012, STK-B001
+
+Scope
+Evaluate licensing, latency, supported stats and correction feed; adapter publishes normalized events into live universe.
+
+Acceptance criteria
+- Rights and cost approved before activation
+- replay and live contracts equivalent
+- source health and correction tests pass
+
+Definition of done: applicable tests pass, contracts/docs updated, no unrelated changes; report deviations and blockers.",m6,Medium
+85,Task,4,"[STK-B073] Extend kicker, defense and projection support","Backlog reference: STK-B073
+Release: M6
+Depends on: STK-B016, STK-B072
+
+Scope
+Validate K/DST and unusual play scoring against provider/reference; distinguish forecasts from actuals.
+
+Acceptance criteria
+- Scoring rules tested for supported stats
+- projections labeled and versioned
+- unsupported data not fabricated
+
+Definition of done: applicable tests pass, contracts/docs updated, no unrelated changes; report deviations and blockers.",m6,Medium
+86,Task,1,[STK-B074] Scale messaging and realtime delivery,"Backlog reference: STK-B074
+Release: M6
+Depends on: STK-B025, STK-B048
+
+Scope
+Measure lag and event-to-score latency; add Redis cache/backplane only if justified; tune partitioning and recovery.
+
+Acceptance criteria
+- Load test demonstrates agreed peak budget
+- cache loss does not alter authoritative scores
+- fanout authorization preserved
+
+Definition of done: applicable tests pass, contracts/docs updated, no unrelated changes; report deviations and blockers.",m6,Medium
+87,Task,12,[STK-B075] Harden production security and operations,"Backlog reference: STK-B075
+Release: M6
+Depends on: STK-B048, STK-B072, STK-B074
+
+Scope
+Threat model, authorization, rate limiting, secret rotation, monitoring, backups and restore/load drills.
+
+Acceptance criteria
+- No critical unresolved findings
+- recovery drill recorded
+- alerts cover lag/outbox/score latency and health
+
+Definition of done: applicable tests pass, contracts/docs updated, no unrelated changes; report deviations and blockers.",m6,Medium
+88,Story,2,[STK-B076] Evaluate Capacitor packaging and device polish,"Backlog reference: STK-B076
+Release: M6
+Depends on: STK-B043, STK-B048, STK-B085
+
+Scope
+Assess compatible Capacitor iOS/Android packaging, haptics, deep links and notifications using platform adapters; retain portrait web parity.
+
+Acceptance criteria
+- Native builds or documented go/no-go with Mac/Xcode and signing prerequisites
+- Gestures and safe areas work without overflow on tested devices
+- Permissions, auth and store requirements reviewed
+
+Definition of done: applicable tests pass, contracts/docs updated, no unrelated changes; report deviations and blockers.",m6,Medium
+89,Story,9,[STK-B077] Implement notifications and preferences,"Backlog reference: STK-B077
+Release: M6
+Depends on: STK-B046, STK-B075
+
+Scope
+Event-driven activity/push delivery with user opt-in, privacy and dedup; provider decision explicit.
+
+Acceptance criteria
+- Authorized recipients only
+- repeated event sends at most once under defined policy
+- preferences respected
+
+Definition of done: applicable tests pass, contracts/docs updated, no unrelated changes; report deviations and blockers.",m6,Medium
+90,Story,11,[STK-B078] Explore Franchise domain requirements,"Backlog reference: STK-B078
+Release: M6
+Depends on: STK-B065, STK-B066
+
+Scope
+Spike contracts, salaries and multi-season economics; propose service boundary only if independent ownership warranted.
+
+Acceptance criteria
+- ADR and bounded-context map produced
+- no speculative service deployed
+- implementation broken into future tickets after approval
+
+Definition of done: applicable tests pass, contracts/docs updated, no unrelated changes; report deviations and blockers.",m6,Medium
+99,Task,91,[STK-B086] Prepare native internal test distribution,"Backlog reference: STK-B086
+Release: M6
+Depends on: STK-B076, STK-B085
+
+Scope
+If native go decision approved, configure compatible Android and iOS builds, signing, TestFlight/internal distribution and smoke tests.
+
+Acceptance criteria
+- Android and iOS test builds verified where credentials/toolchain available
+- Mac/Xcode, developer accounts and signing blockers documented
+- No store submission or public release without owner approval
+
+Definition of done: applicable tests pass, contracts/docs updated, no unrelated changes; report deviations and blockers.",m6,Medium

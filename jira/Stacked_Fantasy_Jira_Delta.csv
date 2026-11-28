@@ -1,0 +1,106 @@
+﻿Work item ID,Work type,Parent,Summary,Description,Labels,Priority
+91,Epic,,Developer Experience & Automation,"Private remote preview, development automation, mobile testing, release workflow and native test delivery.",epic-dx,Medium
+92,Task,91,[STK-B079] Implement one-command startup and safe development scripts,"Backlog reference: STK-B079
+Release: M0
+Depends on: STK-B002, STK-B003
+
+Scope
+Create dev-start/stop/status/reset/test scripts with documented health, controlled backend restart and Angular reload; add seed/replay helpers as their services become available.
+
+Acceptance criteria
+- Clean clone starts required slice with one command
+- Stop/restart preserves data; reset requires dev-only confirmation
+- Scripts return actionable errors and do not provision unused infrastructure
+
+Definition of done: applicable tests pass, contracts/docs updated, no unrelated changes; report deviations and blockers.",m0,High
+93,Task,91,[STK-B080] Enable private phone preview and same-origin proxy,"Backlog reference: STK-B080
+Release: M0
+Depends on: STK-B007, STK-B079
+
+Scope
+Document Codex remote pairing/fallback and configure Angular API/SignalR proxy, exact preview host and private Tailscale HTTPS.
+
+Acceptance criteria
+- Authorized iPhone on cellular reaches preview and real API; if owner setup unavailable mark pending
+- No public internal service exposure; no global hostname bypass
+- Proxy supports WebSockets; frontend reload works and dev service worker is disabled
+
+Definition of done: applicable tests pass, contracts/docs updated, no unrelated changes; report deviations and blockers.",m0,High
+94,Task,91,[STK-B081] Establish mobile Playwright smoke and screenshot harness,"Backlog reference: STK-B081
+Release: M0
+Depends on: STK-B004, STK-B006
+
+Scope
+Add portrait viewport tests for shell, routing, Day/Night theme, accessibility and screenshots; extend in gameplay stories.
+
+Acceptance criteria
+- 360–430 CSS px smoke tests pass with no page overflow
+- Both themes captured as CI artifacts
+- Physical-device test limits documented; harness supports independent contexts
+
+Definition of done: applicable tests pass, contracts/docs updated, no unrelated changes; report deviations and blockers.",m0,High
+97,Task,91,[STK-B084] Establish Jira and coding-agent ticket workflow,"Backlog reference: STK-B084
+Release: M0
+Depends on: STK-B001
+
+Scope
+Document Kanban statuses, stable backlog references, PR linking and optional Atlassian integration; import only when owner approves.
+
+Acceptance criteria
+- Tickets map to actual keys when imported; dependency links checked
+- AGENTS.md requires one scoped ready ticket, test evidence and review
+- No duplicate import or automated status transitions without approval
+
+Definition of done: applicable tests pass, contracts/docs updated, no unrelated changes; report deviations and blockers.",m0,Medium
+95,Task,91,[STK-B082] Add installable Angular PWA and update behavior,"Backlog reference: STK-B082
+Release: M2
+Depends on: STK-B080, STK-B006
+
+Scope
+Add manifest, icons, standalone/safe-area layout and built-environment update policy; retain normal browser access.
+
+Acceptance criteria
+- Safari home-screen and Android install behavior tested or marked pending
+- No service worker caching in daily development; authenticated API responses not cached
+- Offline state and update prompt do not imply successful gameplay commands
+
+Definition of done: applicable tests pass, contracts/docs updated, no unrelated changes; report deviations and blockers.",m2,Medium
+96,Task,91,[STK-B083] Automate approved playtest deployments and rollback,"Backlog reference: STK-B083
+Release: M4
+Depends on: STK-B004, STK-B048
+
+Scope
+Use GitHub CI to build tagged artifacts and deploy approved versions to the isolated playtest target; document migration safety.
+
+Acceptance criteria
+- Approval gates protect playtest and production
+- Health check and visible build version verify deployment
+- Rollback or recovery tested; no automatic deployment of feature branches
+
+Definition of done: applicable tests pass, contracts/docs updated, no unrelated changes; report deviations and blockers.",m4,Medium
+98,Task,91,[STK-B085] Add browser/native platform adapters,"Backlog reference: STK-B085
+Release: M5
+Depends on: STK-B043, STK-B082
+
+Scope
+Define Angular abstractions for haptics, notifications, deep links, storage and app lifecycle with web fallbacks; avoid native dependency in domain UI.
+
+Acceptance criteria
+- Browser still runs without Capacitor
+- Adapters have tests and explicit unsupported states
+- No insecure token persistence introduced
+
+Definition of done: applicable tests pass, contracts/docs updated, no unrelated changes; report deviations and blockers.",m5,Medium
+99,Task,91,[STK-B086] Prepare native internal test distribution,"Backlog reference: STK-B086
+Release: M6
+Depends on: STK-B076, STK-B085
+
+Scope
+If native go decision approved, configure compatible Android and iOS builds, signing, TestFlight/internal distribution and smoke tests.
+
+Acceptance criteria
+- Android and iOS test builds verified where credentials/toolchain available
+- Mac/Xcode, developer accounts and signing blockers documented
+- No store submission or public release without owner approval
+
+Definition of done: applicable tests pass, contracts/docs updated, no unrelated changes; report deviations and blockers.",m6,Medium
