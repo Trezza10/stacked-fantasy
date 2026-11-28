@@ -2,11 +2,11 @@
   display: block;
 }
 .shell {
-  max-width: 640px;
+  max-width: 520px;
   margin: 0 auto;
 }
 header {
-  padding: max(20px, env(safe-area-inset-top)) 22px 20px;
+  padding: max(24px, env(safe-area-inset-top)) 20px 18px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -16,8 +16,9 @@ header [mat-stroked-button] {
   min-height: 44px;
 }
 .wordmark {
+  position: relative;
   font-family: 'Barlow Condensed', sans-serif;
-  font-size: 1.9rem;
+  font-size: 2rem;
   font-weight: 950;
   font-style: italic;
   letter-spacing: -0.1rem;
@@ -28,7 +29,7 @@ header [mat-stroked-button] {
   color: var(--positive);
 }
 main {
-  padding: 28px 22px 130px;
+  padding: 20px 20px 112px;
 }
 nav {
   position: fixed;
@@ -36,7 +37,7 @@ nav {
   left: 50%;
   transform: translateX(-50%);
   width: 100%;
-  max-width: 640px;
+  max-width: 520px;
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   padding: 10px 8px max(12px, env(safe-area-inset-bottom));
@@ -45,6 +46,7 @@ nav {
   z-index: 10;
 }
 nav a {
+  position: relative;
   min-height: 54px;
   display: flex;
   flex-direction: column;
@@ -62,6 +64,63 @@ nav a {
   line-height: 1.1;
 }
 nav a.selected {
-  background: var(--accent-soft);
+  color: var(--positive);
+}
+nav a.selected::after {
+  content: '';
+  width: 36px;
+  height: 3px;
+  border-radius: 3px;
+  background: var(--positive);
+  position: absolute;
+  bottom: -3px;
+}
+.logo-crown {
+  position: absolute;
+  top: -11px;
+  left: 43px;
+  line-height: 1;
+  color: var(--positive);
+}
+.logo-crown app-icon {
+  width: 15px;
+  height: 13px;
+}
+.logo-swoosh {
+  position: absolute;
+  left: 8px;
+  bottom: -3px;
+  width: 72px;
+  height: 6px;
+  border-bottom: 3px solid #a7bf7f;
+  border-radius: 50%;
+  transform: rotate(-5deg);
+}
+.week-context {
+  border-left: 1px solid var(--border);
+  padding-left: 15px;
+  margin-left: 18px;
+  flex: 1;
+  font-size: 14px;
   color: var(--text);
+}
+.week-context span {
+  display: block;
+  font-size: 9px;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  text-transform: uppercase;
+  margin-top: 2px;
+}
+.settings-link {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  color: var(--text);
+  text-decoration: none;
+}
+.settings-link:hover {
+  background: var(--accent-soft);
 }

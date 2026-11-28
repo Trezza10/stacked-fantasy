@@ -1,10 +1,12 @@
 @use '@angular/material' as mat;
+@use './app/preview/stadium';
 @import '@fontsource/inter/latin-400.css';
 @import '@fontsource/inter/latin-600.css';
 @import '@fontsource/inter/latin-700.css';
 @import '@fontsource/barlow-condensed/latin-700-italic.css';
 html {
   color-scheme: light;
+  scroll-padding-bottom: 96px;
   @include mat.theme(
     (
       color: (
@@ -17,11 +19,11 @@ html {
       density: 0,
     )
   );
-  --bg: #e9ede7;
-  --surface: #f6f7f2;
+  --bg: #f5f1e9;
+  --surface: #fcf9f3;
   --text: #182f2b;
   --muted: #53675f;
-  --border: #cfd8cf;
+  --border: #e2ddd3;
   --positive: #254e43;
   --accent-soft: #dce6ce;
   --mat-sys-primary: #254e43;
@@ -29,8 +31,8 @@ html {
 }
 html[data-theme='dark'] {
   color-scheme: dark;
-  --bg: #14221e;
-  --surface: #22342d;
+  --bg: #091b17;
+  --surface: #142b24;
   --text: #f6f7f2;
   --muted: #a7bbaf;
   --border: #35473e;

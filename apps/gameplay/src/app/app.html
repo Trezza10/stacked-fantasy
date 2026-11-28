@@ -1,15 +1,20 @@
 <div class="shell">
   <header>
     <a class="wordmark" routerLink="/league" aria-label="Stacked Fantasy home"
-      >STACKED<span>.</span></a
-    ><a mat-stroked-button routerLink="/developer">Settings</a>
+      ><span class="logo-crown"><app-icon name="crown" /></span>STACKED<span
+        class="logo-swoosh"
+      ></span
+    ></a>
+    <div class="week-context">Week 08<span>Design preview</span></div>
+    <a class="settings-link" routerLink="/developer" aria-label="Settings"
+      ><app-icon name="settings"
+    /></a>
   </header>
   <main id="main"><router-outlet /></main>
   <nav aria-label="Main navigation">
     @for (tab of tabs; track tab.path) {
       <a [routerLink]="tab.path" routerLinkActive="selected" ariaCurrentWhenActive="page"
-        ><span class="nav-symbol" aria-hidden="true">{{ tab.symbol }}</span
-        >{{ tab.label }}</a
+        ><app-icon [name]="tab.icon" /><span>{{ tab.label }}</span></a
       >
     }
   </nav>

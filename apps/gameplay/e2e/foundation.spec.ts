@@ -5,7 +5,18 @@ test('all shell routes are accessible in both Stadium themes', async ({ page }, 
   test.setTimeout(120000);
   for (const theme of ['light', 'dark']) {
     await page.addInitScript((value) => localStorage.setItem('stacked-theme', value), theme);
-    for (const route of ['league', 'roster', 'matchup', 'cards', 'developer']) {
+    for (const route of [
+      'league',
+      'roster',
+      'matchup',
+      'cards',
+      'developer',
+      'standings',
+      'waivers',
+      'trades',
+      'activity',
+      'profile',
+    ]) {
       await page.goto('/' + route);
       await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
       await page.evaluate(() => document.fonts.ready);
